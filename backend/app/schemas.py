@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, UUID4
 
 
 class UserBase(BaseModel):
@@ -7,7 +7,8 @@ class UserBase(BaseModel):
 
 
 class UserCreate(UserBase):
-    password: str
+    name: str = Field(min_length=1, max_length=100, pattern=r"\S")
+    password: str = Field(min_length=8, max_length=1024)
 
 
 class UserLogin(BaseModel):
@@ -63,7 +64,8 @@ class UnitProgressOut(BaseModel):
 
 
 class UnitAnswerRequest(BaseModel):
-    answer: int
+    answer: int = Field(ge=0, strict=True)
+    attempt_id: UUID4 | None = None
 
 
 class UnitAnswerResponse(BaseModel):

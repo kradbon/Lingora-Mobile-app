@@ -1,11 +1,12 @@
 {
   "expo": {
-    "name": "WebMaster",
+    "name": "Lingora",
     "slug": "webmaster",
     "scheme": "lingora",
     "version": "1.0.0",
     "orientation": "portrait",
     "platforms": ["ios", "android", "web"],
+    "plugins": ["expo-secure-store"],
     "assetBundlePatterns": ["**/*"],
     "icon": "./assets/images/lingora-icon.png",
     "splash": {
@@ -14,10 +15,11 @@
       "backgroundColor": "#ffffff"
     },
     "android": {
+      "allowBackup": false,
       "package": "com.lingora.frontend",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/lingora-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/images/lingora-adaptive.png",
+        "backgroundColor": "#603FDC"
       }
     }
   }

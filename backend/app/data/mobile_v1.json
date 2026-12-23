@@ -1,0 +1,3502 @@
+{
+  "l01-html-intro-q01": {
+    "question": {
+      "en": "What does HTML stand for?",
+      "ru": "Что означает HTML?",
+      "tg": "HTML чӣ маъно дорад?"
+    },
+    "choices": [
+      {
+        "en": "HyperText Markup Language",
+        "ru": "HyperText Markup Language",
+        "tg": "HyperText Markup Language"
+      },
+      {
+        "en": "HighText Machine Language",
+        "ru": "HighText Machine Language",
+        "tg": "HighText Machine Language"
+      },
+      {
+        "en": "HyperText and links Markup Language",
+        "ru": "HyperText and links Markup Language",
+        "tg": "HyperText and links Markup Language"
+      }
+    ],
+    "answer": 0
+  },
+  "l01-html-intro-q02": {
+    "question": {
+      "en": "Who makes the Web standards?",
+      "ru": "Кто создает веб-стандарты?",
+      "tg": "Кӣ стандартҳои вебро месозад?"
+    },
+    "choices": [
+      {
+        "en": "The World Wide Web Consortium",
+        "ru": "The World Wide Web Consortium",
+        "tg": "The World Wide Web Consortium"
+      },
+      {
+        "en": "Google",
+        "ru": "Google",
+        "tg": "Google"
+      },
+      {
+        "en": "Microsoft",
+        "ru": "Microsoft",
+        "tg": "Microsoft"
+      }
+    ],
+    "answer": 0
+  },
+  "l01-html-intro-q03": {
+    "question": {
+      "en": "Largest heading element?",
+      "ru": "Самый большой заголовок?",
+      "tg": "Кадом унсур сарлавҳаи калонтарин аст?"
+    },
+    "choices": [
+      {
+        "en": "<h1>",
+        "ru": "<h1>",
+        "tg": "<h1>"
+      },
+      {
+        "en": "<heading>",
+        "ru": "<heading>",
+        "tg": "<heading>"
+      },
+      {
+        "en": "<h6>",
+        "ru": "<h6>",
+        "tg": "<h6>"
+      }
+    ],
+    "answer": 0
+  },
+  "l01-html-intro-q04": {
+    "question": {
+      "en": "Tag for line break?",
+      "ru": "Тег для разрыва строки?",
+      "tg": "Тег барои гузаштан ба сатри нав?"
+    },
+    "choices": [
+      {
+        "en": "<br>",
+        "ru": "<br>",
+        "tg": "<br>"
+      },
+      {
+        "en": "<lb>",
+        "ru": "<lb>",
+        "tg": "<lb>"
+      },
+      {
+        "en": "<break>",
+        "ru": "<break>",
+        "tg": "<break>"
+      }
+    ],
+    "answer": 0
+  },
+  "l01-html-intro-q05": {
+    "question": {
+      "en": "Background color attribute?",
+      "ru": "Атрибут фонового цвета?",
+      "tg": "Атрибути ранги замина?"
+    },
+    "choices": [
+      {
+        "en": "style",
+        "ru": "style",
+        "tg": "style"
+      },
+      {
+        "en": "bg",
+        "ru": "bg",
+        "tg": "bg"
+      },
+      {
+        "en": "background",
+        "ru": "background",
+        "tg": "background"
+      }
+    ],
+    "answer": 0
+  },
+  "l01-html-intro-q06": {
+    "question": {
+      "en": "Define important text?",
+      "ru": "Определить важный текст?",
+      "tg": "Матни муҳимро муайян кунед?"
+    },
+    "choices": [
+      {
+        "en": "<strong>",
+        "ru": "<strong>",
+        "tg": "<strong>"
+      },
+      {
+        "en": "<important>",
+        "ru": "<important>",
+        "tg": "<important>"
+      },
+      {
+        "en": "<b>",
+        "ru": "<b>",
+        "tg": "<b>"
+      }
+    ],
+    "answer": 0
+  },
+  "l01-html-intro-q07": {
+    "question": {
+      "en": "Define emphasized text?",
+      "ru": "Определить курсив (акцент)?",
+      "tg": "Матни таъкидшударо муайян кунед?"
+    },
+    "choices": [
+      {
+        "en": "<em>",
+        "ru": "<em>",
+        "tg": "<em>"
+      },
+      {
+        "en": "<i>",
+        "ru": "<i>",
+        "tg": "<i>"
+      },
+      {
+        "en": "<italic>",
+        "ru": "<italic>",
+        "tg": "<italic>"
+      }
+    ],
+    "answer": 0
+  },
+  "l01-html-intro-q08": {
+    "question": {
+      "en": "Character for end tag?",
+      "ru": "Символ закрывающего тега?",
+      "tg": "Аломати теги пӯшанда?"
+    },
+    "choices": [
+      {
+        "en": "/",
+        "ru": "/",
+        "tg": "/"
+      },
+      {
+        "en": "*",
+        "ru": "*",
+        "tg": "*"
+      },
+      {
+        "en": "<",
+        "ru": "<",
+        "tg": "<"
+      }
+    ],
+    "answer": 0
+  },
+  "l01-html-intro-q09": {
+    "question": {
+      "en": "Open link in new tab?",
+      "ru": "Открыть в новой вкладке?",
+      "tg": "Пайвандро дар варақаи нав кушоед?"
+    },
+    "choices": [
+      {
+        "en": "target=\"_blank\"",
+        "ru": "target=\"_blank\"",
+        "tg": "target=\"_blank\""
+      },
+      {
+        "en": "target=\"new\"",
+        "ru": "target=\"new\"",
+        "tg": "target=\"new\""
+      },
+      {
+        "en": "new",
+        "ru": "new",
+        "tg": "new"
+      }
+    ],
+    "answer": 0
+  },
+  "l01-html-intro-q10": {
+    "question": {
+      "en": "Table element?",
+      "ru": "Элемент таблицы?",
+      "tg": "Унсури ҷадвал?"
+    },
+    "choices": [
+      {
+        "en": "<table>",
+        "ru": "<table>",
+        "tg": "<table>"
+      },
+      {
+        "en": "<tab>",
+        "ru": "<tab>",
+        "tg": "<tab>"
+      },
+      {
+        "en": "<body>",
+        "ru": "<body>",
+        "tg": "<body>"
+      }
+    ],
+    "answer": 0
+  },
+  "l02-html-structure-q01": {
+    "question": {
+      "en": "Paragraph tag?",
+      "ru": "Тег параграфа?",
+      "tg": "Теги параграф?"
+    },
+    "choices": [
+      {
+        "en": "<p>",
+        "ru": "<p>",
+        "tg": "<p>"
+      },
+      {
+        "en": "<para>",
+        "ru": "<para>",
+        "tg": "<para>"
+      },
+      {
+        "en": "<paragraph>",
+        "ru": "<paragraph>",
+        "tg": "<paragraph>"
+      }
+    ],
+    "answer": 0
+  },
+  "l02-html-structure-q02": {
+    "question": {
+      "en": "Horizontal line tag?",
+      "ru": "Тег горизонтальной линии?",
+      "tg": "Теги хати уфуқӣ?"
+    },
+    "choices": [
+      {
+        "en": "<hr>",
+        "ru": "<hr>",
+        "tg": "<hr>"
+      },
+      {
+        "en": "<line>",
+        "ru": "<line>",
+        "tg": "<line>"
+      },
+      {
+        "en": "<br>",
+        "ru": "<br>",
+        "tg": "<br>"
+      }
+    ],
+    "answer": 0
+  },
+  "l02-html-structure-q03": {
+    "question": {
+      "en": "Image alt attribute?",
+      "ru": "Атрибут alt у картинки?",
+      "tg": "Атрибути alt барои тасвир?"
+    },
+    "choices": [
+      {
+        "en": "alternate text",
+        "ru": "альтернативный текст",
+        "tg": "матни алтернативӣ"
+      },
+      {
+        "en": "title",
+        "ru": "заголовок",
+        "tg": "сарлавҳа"
+      },
+      {
+        "en": "src",
+        "ru": "источник",
+        "tg": "манбаъ"
+      }
+    ],
+    "answer": 0
+  },
+  "l02-html-structure-q04": {
+    "question": {
+      "en": "Document title tag?",
+      "ru": "Тег заголовка документа?",
+      "tg": "Теги сарлавҳаи ҳуҷҷат?"
+    },
+    "choices": [
+      {
+        "en": "<title>",
+        "ru": "<title>",
+        "tg": "<title>"
+      },
+      {
+        "en": "<head>",
+        "ru": "<head>",
+        "tg": "<head>"
+      },
+      {
+        "en": "<meta>",
+        "ru": "<meta>",
+        "tg": "<meta>"
+      }
+    ],
+    "answer": 0
+  },
+  "l02-html-structure-q05": {
+    "question": {
+      "en": "Unordered list tag?",
+      "ru": "Маркированный список?",
+      "tg": "Теги рӯйхати бетартиб?"
+    },
+    "choices": [
+      {
+        "en": "<ul>",
+        "ru": "<ul>",
+        "tg": "<ul>"
+      },
+      {
+        "en": "<ol>",
+        "ru": "<ol>",
+        "tg": "<ol>"
+      },
+      {
+        "en": "<li>",
+        "ru": "<li>",
+        "tg": "<li>"
+      }
+    ],
+    "answer": 0
+  },
+  "l02-html-structure-q06": {
+    "question": {
+      "en": "Ordered list tag?",
+      "ru": "Нумерованный список?",
+      "tg": "Теги рӯйхати рақамӣ?"
+    },
+    "choices": [
+      {
+        "en": "<ol>",
+        "ru": "<ol>",
+        "tg": "<ol>"
+      },
+      {
+        "en": "<ul>",
+        "ru": "<ul>",
+        "tg": "<ul>"
+      },
+      {
+        "en": "<li>",
+        "ru": "<li>",
+        "tg": "<li>"
+      }
+    ],
+    "answer": 0
+  },
+  "l02-html-structure-q07": {
+    "question": {
+      "en": "List item tag?",
+      "ru": "Элемент списка?",
+      "tg": "Теги унсури рӯйхат?"
+    },
+    "choices": [
+      {
+        "en": "<li>",
+        "ru": "<li>",
+        "tg": "<li>"
+      },
+      {
+        "en": "<item>",
+        "ru": "<item>",
+        "tg": "<item>"
+      },
+      {
+        "en": "<ul>",
+        "ru": "<ul>",
+        "tg": "<ul>"
+      }
+    ],
+    "answer": 0
+  },
+  "l02-html-structure-q08": {
+    "question": {
+      "en": "Hyperlink tag?",
+      "ru": "Тег ссылки?",
+      "tg": "Теги пайванд?"
+    },
+    "choices": [
+      {
+        "en": "<a>",
+        "ru": "<a>",
+        "tg": "<a>"
+      },
+      {
+        "en": "<link>",
+        "ru": "<link>",
+        "tg": "<link>"
+      },
+      {
+        "en": "<href>",
+        "ru": "<href>",
+        "tg": "<href>"
+      }
+    ],
+    "answer": 0
+  },
+  "l02-html-structure-q09": {
+    "question": {
+      "en": "Table row tag?",
+      "ru": "Строка таблицы?",
+      "tg": "Теги сатри ҷадвал?"
+    },
+    "choices": [
+      {
+        "en": "<tr>",
+        "ru": "<tr>",
+        "tg": "<tr>"
+      },
+      {
+        "en": "<td>",
+        "ru": "<td>",
+        "tg": "<td>"
+      },
+      {
+        "en": "<th>",
+        "ru": "<th>",
+        "tg": "<th>"
+      }
+    ],
+    "answer": 0
+  },
+  "l02-html-structure-q10": {
+    "question": {
+      "en": "Table header tag?",
+      "ru": "Заголовок таблицы?",
+      "tg": "Теги сарлавҳаи ҷадвал?"
+    },
+    "choices": [
+      {
+        "en": "<th>",
+        "ru": "<th>",
+        "tg": "<th>"
+      },
+      {
+        "en": "<tr>",
+        "ru": "<tr>",
+        "tg": "<tr>"
+      },
+      {
+        "en": "<td>",
+        "ru": "<td>",
+        "tg": "<td>"
+      }
+    ],
+    "answer": 0
+  },
+  "l03-formatting-q01": {
+    "question": {
+      "en": "Bold text?",
+      "ru": "Жирный текст?",
+      "tg": "Матни ғафс?"
+    },
+    "choices": [
+      {
+        "en": "<b>",
+        "ru": "<b>",
+        "tg": "<b>"
+      },
+      {
+        "en": "<bold>",
+        "ru": "<bold>",
+        "tg": "<bold>"
+      },
+      {
+        "en": "<strong>",
+        "ru": "<strong>",
+        "tg": "<strong>"
+      }
+    ],
+    "answer": 0
+  },
+  "l03-formatting-q02": {
+    "question": {
+      "en": "Italic text?",
+      "ru": "Курсив?",
+      "tg": "Матни каҷ?"
+    },
+    "choices": [
+      {
+        "en": "<i>",
+        "ru": "<i>",
+        "tg": "<i>"
+      },
+      {
+        "en": "<italic>",
+        "ru": "<italic>",
+        "tg": "<italic>"
+      },
+      {
+        "en": "<em>",
+        "ru": "<em>",
+        "tg": "<em>"
+      }
+    ],
+    "answer": 0
+  },
+  "l03-formatting-q03": {
+    "question": {
+      "en": "Marked text?",
+      "ru": "Выделенный текст?",
+      "tg": "Матни қайдшуда?"
+    },
+    "choices": [
+      {
+        "en": "<mark>",
+        "ru": "<mark>",
+        "tg": "<mark>"
+      },
+      {
+        "en": "<high>",
+        "ru": "<high>",
+        "tg": "<high>"
+      },
+      {
+        "en": "<b>",
+        "ru": "<b>",
+        "tg": "<b>"
+      }
+    ],
+    "answer": 0
+  },
+  "l03-formatting-q04": {
+    "question": {
+      "en": "Small text?",
+      "ru": "Мелкий текст?",
+      "tg": "Матни хурд?"
+    },
+    "choices": [
+      {
+        "en": "<small>",
+        "ru": "<small>",
+        "tg": "<small>"
+      },
+      {
+        "en": "<tiny>",
+        "ru": "<tiny>",
+        "tg": "<tiny>"
+      },
+      {
+        "en": "<sub>",
+        "ru": "<sub>",
+        "tg": "<sub>"
+      }
+    ],
+    "answer": 0
+  },
+  "l03-formatting-q05": {
+    "question": {
+      "en": "Deleted text?",
+      "ru": "Удаленный текст?",
+      "tg": "Матни нестшуда?"
+    },
+    "choices": [
+      {
+        "en": "<del>",
+        "ru": "<del>",
+        "tg": "<del>"
+      },
+      {
+        "en": "<strike>",
+        "ru": "<strike>",
+        "tg": "<strike>"
+      },
+      {
+        "en": "<remove>",
+        "ru": "<remove>",
+        "tg": "<remove>"
+      }
+    ],
+    "answer": 0
+  },
+  "l03-formatting-q06": {
+    "question": {
+      "en": "Inserted text?",
+      "ru": "Вставленный текст?",
+      "tg": "Матни иловашуда?"
+    },
+    "choices": [
+      {
+        "en": "<ins>",
+        "ru": "<ins>",
+        "tg": "<ins>"
+      },
+      {
+        "en": "<add>",
+        "ru": "<add>",
+        "tg": "<add>"
+      },
+      {
+        "en": "<new>",
+        "ru": "<new>",
+        "tg": "<new>"
+      }
+    ],
+    "answer": 0
+  },
+  "l03-formatting-q07": {
+    "question": {
+      "en": "Subscript?",
+      "ru": "Нижний индекс?",
+      "tg": "Индекси поён?"
+    },
+    "choices": [
+      {
+        "en": "<sub>",
+        "ru": "<sub>",
+        "tg": "<sub>"
+      },
+      {
+        "en": "<sup>",
+        "ru": "<sup>",
+        "tg": "<sup>"
+      },
+      {
+        "en": "<low>",
+        "ru": "<low>",
+        "tg": "<low>"
+      }
+    ],
+    "answer": 0
+  },
+  "l03-formatting-q08": {
+    "question": {
+      "en": "Superscript?",
+      "ru": "Верхний индекс?",
+      "tg": "Индекси боло?"
+    },
+    "choices": [
+      {
+        "en": "<sup>",
+        "ru": "<sup>",
+        "tg": "<sup>"
+      },
+      {
+        "en": "<sub>",
+        "ru": "<sub>",
+        "tg": "<sub>"
+      },
+      {
+        "en": "<high>",
+        "ru": "<high>",
+        "tg": "<high>"
+      }
+    ],
+    "answer": 0
+  },
+  "l03-formatting-q09": {
+    "question": {
+      "en": "Quote tag?",
+      "ru": "Тег цитаты?",
+      "tg": "Теги иқтибос?"
+    },
+    "choices": [
+      {
+        "en": "<blockquote>",
+        "ru": "<blockquote>",
+        "tg": "<blockquote>"
+      },
+      {
+        "en": "<q>",
+        "ru": "<q>",
+        "tg": "<q>"
+      },
+      {
+        "en": "<cite>",
+        "ru": "<cite>",
+        "tg": "<cite>"
+      }
+    ],
+    "answer": 0
+  },
+  "l03-formatting-q10": {
+    "question": {
+      "en": "Work title?",
+      "ru": "Название работы?",
+      "tg": "Сарлавҳаи кор?"
+    },
+    "choices": [
+      {
+        "en": "<cite>",
+        "ru": "<cite>",
+        "tg": "<cite>"
+      },
+      {
+        "en": "<title>",
+        "ru": "<title>",
+        "tg": "<title>"
+      },
+      {
+        "en": "<ref>",
+        "ru": "<ref>",
+        "tg": "<ref>"
+      }
+    ],
+    "answer": 0
+  },
+  "l04-lists-links-q01": {
+    "question": {
+      "en": "Link destination?",
+      "ru": "Назначение ссылки?",
+      "tg": "Мақсади пайванд?"
+    },
+    "choices": [
+      {
+        "en": "href",
+        "ru": "href",
+        "tg": "href"
+      },
+      {
+        "en": "src",
+        "ru": "src",
+        "tg": "src"
+      },
+      {
+        "en": "link",
+        "ru": "link",
+        "tg": "link"
+      }
+    ],
+    "answer": 0
+  },
+  "l04-lists-links-q02": {
+    "question": {
+      "en": "Email link?",
+      "ru": "Ссылка на почту?",
+      "tg": "Пайванди почта?"
+    },
+    "choices": [
+      {
+        "en": "mailto:",
+        "ru": "mailto:",
+        "tg": "mailto:"
+      },
+      {
+        "en": "email:",
+        "ru": "email:",
+        "tg": "email:"
+      },
+      {
+        "en": "send:",
+        "ru": "send:",
+        "tg": "send:"
+      }
+    ],
+    "answer": 0
+  },
+  "l04-lists-links-q03": {
+    "question": {
+      "en": "Remove underline?",
+      "ru": "Убрать подчеркивание?",
+      "tg": "Хатти поёнро гиред?"
+    },
+    "choices": [
+      {
+        "en": "text-decoration:none",
+        "ru": "text-decoration:none",
+        "tg": "text-decoration:none"
+      },
+      {
+        "en": "border:none",
+        "ru": "border:none",
+        "tg": "border:none"
+      },
+      {
+        "en": "text-style:none",
+        "ru": "text-style:none",
+        "tg": "text-style:none"
+      }
+    ],
+    "answer": 0
+  },
+  "l04-lists-links-q04": {
+    "question": {
+      "en": "Bullet list?",
+      "ru": "Список с маркерами?",
+      "tg": "Рӯйхати нишондор?"
+    },
+    "choices": [
+      {
+        "en": "Unordered",
+        "ru": "Маркированный",
+        "tg": "Бетартиб"
+      },
+      {
+        "en": "Ordered",
+        "ru": "Нумерованный",
+        "tg": "Рақамӣ"
+      },
+      {
+        "en": "Data",
+        "ru": "Данные",
+        "tg": "Маълумот"
+      }
+    ],
+    "answer": 0
+  },
+  "l04-lists-links-q05": {
+    "question": {
+      "en": "Number list?",
+      "ru": "Список с цифрами?",
+      "tg": "Рӯйхати рақамӣ?"
+    },
+    "choices": [
+      {
+        "en": "Ordered",
+        "ru": "Нумерованный",
+        "tg": "Рақамӣ"
+      },
+      {
+        "en": "Unordered",
+        "ru": "Маркированный",
+        "tg": "Бетартиб"
+      },
+      {
+        "en": "Data",
+        "ru": "Данные",
+        "tg": "Маълумот"
+      }
+    ],
+    "answer": 0
+  },
+  "l04-lists-links-q06": {
+    "question": {
+      "en": "Definition list?",
+      "ru": "Список определений?",
+      "tg": "Рӯйхати таърифҳо?"
+    },
+    "choices": [
+      {
+        "en": "<dl>",
+        "ru": "<dl>",
+        "tg": "<dl>"
+      },
+      {
+        "en": "<ul>",
+        "ru": "<ul>",
+        "tg": "<ul>"
+      },
+      {
+        "en": "<ol>",
+        "ru": "<ol>",
+        "tg": "<ol>"
+      }
+    ],
+    "answer": 0
+  },
+  "l04-lists-links-q07": {
+    "question": {
+      "en": "Term tag?",
+      "ru": "Тег термина?",
+      "tg": "Теги истилоҳ?"
+    },
+    "choices": [
+      {
+        "en": "<dt>",
+        "ru": "<dt>",
+        "tg": "<dt>"
+      },
+      {
+        "en": "<dd>",
+        "ru": "<dd>",
+        "tg": "<dd>"
+      },
+      {
+        "en": "<dl>",
+        "ru": "<dl>",
+        "tg": "<dl>"
+      }
+    ],
+    "answer": 0
+  },
+  "l04-lists-links-q08": {
+    "question": {
+      "en": "Description tag?",
+      "ru": "Тег описания?",
+      "tg": "Теги тавсиф?"
+    },
+    "choices": [
+      {
+        "en": "<dd>",
+        "ru": "<dd>",
+        "tg": "<dd>"
+      },
+      {
+        "en": "<dt>",
+        "ru": "<dt>",
+        "tg": "<dt>"
+      },
+      {
+        "en": "<dl>",
+        "ru": "<dl>",
+        "tg": "<dl>"
+      }
+    ],
+    "answer": 0
+  },
+  "l04-lists-links-q09": {
+    "question": {
+      "en": "Nest lists?",
+      "ru": "Вложенные списки?",
+      "tg": "Рӯйхатҳои дохилӣ?"
+    },
+    "choices": [
+      {
+        "en": "Yes",
+        "ru": "Да",
+        "tg": "Ҳа"
+      },
+      {
+        "en": "No",
+        "ru": "Нет",
+        "tg": "Не"
+      },
+      {
+        "en": "Maybe",
+        "ru": "Возможно",
+        "tg": "Шояд"
+      }
+    ],
+    "answer": 0
+  },
+  "l04-lists-links-q10": {
+    "question": {
+      "en": "Link tag?",
+      "ru": "Тег ссылки?",
+      "tg": "Теги пайванд?"
+    },
+    "choices": [
+      {
+        "en": "<a>",
+        "ru": "<a>",
+        "tg": "<a>"
+      },
+      {
+        "en": "<link>",
+        "ru": "<link>",
+        "tg": "<link>"
+      },
+      {
+        "en": "<href>",
+        "ru": "<href>",
+        "tg": "<href>"
+      }
+    ],
+    "answer": 0
+  },
+  "l05-media-q01": {
+    "question": {
+      "en": "Image tag?",
+      "ru": "Тег картинки?",
+      "tg": "Теги тасвир?"
+    },
+    "choices": [
+      {
+        "en": "<img>",
+        "ru": "<img>",
+        "tg": "<img>"
+      },
+      {
+        "en": "<image>",
+        "ru": "<image>",
+        "tg": "<image>"
+      },
+      {
+        "en": "<pic>",
+        "ru": "<pic>",
+        "tg": "<pic>"
+      }
+    ],
+    "answer": 0
+  },
+  "l05-media-q02": {
+    "question": {
+      "en": "Source attribute?",
+      "ru": "Атрибут источника?",
+      "tg": "Атрибути манбаъ?"
+    },
+    "choices": [
+      {
+        "en": "src",
+        "ru": "src",
+        "tg": "src"
+      },
+      {
+        "en": "href",
+        "ru": "href",
+        "tg": "href"
+      },
+      {
+        "en": "url",
+        "ru": "url",
+        "tg": "url"
+      }
+    ],
+    "answer": 0
+  },
+  "l05-media-q03": {
+    "question": {
+      "en": "Self closing?",
+      "ru": "Самозакрывающийся?",
+      "tg": "Худпӯшанда?"
+    },
+    "choices": [
+      {
+        "en": "Yes",
+        "ru": "Да",
+        "tg": "Ҳа"
+      },
+      {
+        "en": "No",
+        "ru": "Нет",
+        "tg": "Не"
+      },
+      {
+        "en": "Sometimes",
+        "ru": "Иногда",
+        "tg": "Баъзан"
+      }
+    ],
+    "answer": 0
+  },
+  "l05-media-q04": {
+    "question": {
+      "en": "Missing text?",
+      "ru": "Текст при ошибке?",
+      "tg": "Матни хато?"
+    },
+    "choices": [
+      {
+        "en": "alt",
+        "ru": "alt",
+        "tg": "alt"
+      },
+      {
+        "en": "title",
+        "ru": "title",
+        "tg": "title"
+      },
+      {
+        "en": "desc",
+        "ru": "desc",
+        "tg": "desc"
+      }
+    ],
+    "answer": 0
+  },
+  "l05-media-q05": {
+    "question": {
+      "en": "Video tag?",
+      "ru": "Тег видео?",
+      "tg": "Теги видео?"
+    },
+    "choices": [
+      {
+        "en": "<video>",
+        "ru": "<video>",
+        "tg": "<video>"
+      },
+      {
+        "en": "<movie>",
+        "ru": "<movie>",
+        "tg": "<movie>"
+      },
+      {
+        "en": "<play>",
+        "ru": "<play>",
+        "tg": "<play>"
+      }
+    ],
+    "answer": 0
+  },
+  "l05-media-q06": {
+    "question": {
+      "en": "Audio tag?",
+      "ru": "Тег аудио?",
+      "tg": "Теги аудио?"
+    },
+    "choices": [
+      {
+        "en": "<audio>",
+        "ru": "<audio>",
+        "tg": "<audio>"
+      },
+      {
+        "en": "<sound>",
+        "ru": "<sound>",
+        "tg": "<sound>"
+      },
+      {
+        "en": "<music>",
+        "ru": "<music>",
+        "tg": "<music>"
+      }
+    ],
+    "answer": 0
+  },
+  "l05-media-q07": {
+    "question": {
+      "en": "Controls?",
+      "ru": "Кнопки управления?",
+      "tg": "Идоракунӣ?"
+    },
+    "choices": [
+      {
+        "en": "controls",
+        "ru": "controls",
+        "tg": "controls"
+      },
+      {
+        "en": "play",
+        "ru": "play",
+        "tg": "play"
+      },
+      {
+        "en": "buttons",
+        "ru": "buttons",
+        "tg": "buttons"
+      }
+    ],
+    "answer": 0
+  },
+  "l05-media-q08": {
+    "question": {
+      "en": "Figure wrap?",
+      "ru": "Обертка рисунка?",
+      "tg": "Печонидани тасвир?"
+    },
+    "choices": [
+      {
+        "en": "<figure>",
+        "ru": "<figure>",
+        "tg": "<figure>"
+      },
+      {
+        "en": "<div>",
+        "ru": "<div>",
+        "tg": "<div>"
+      },
+      {
+        "en": "<span>",
+        "ru": "<span>",
+        "tg": "<span>"
+      }
+    ],
+    "answer": 0
+  },
+  "l05-media-q09": {
+    "question": {
+      "en": "Fig caption?",
+      "ru": "Подпись рисунка?",
+      "tg": "Сарлавҳаи тасвир?"
+    },
+    "choices": [
+      {
+        "en": "<figcaption>",
+        "ru": "<figcaption>",
+        "tg": "<figcaption>"
+      },
+      {
+        "en": "<caption>",
+        "ru": "<caption>",
+        "tg": "<caption>"
+      },
+      {
+        "en": "<title>",
+        "ru": "<title>",
+        "tg": "<title>"
+      }
+    ],
+    "answer": 0
+  },
+  "l05-media-q10": {
+    "question": {
+      "en": "Vector format?",
+      "ru": "Векторный формат?",
+      "tg": "Формати векторӣ?"
+    },
+    "choices": [
+      {
+        "en": "SVG",
+        "ru": "SVG",
+        "tg": "SVG"
+      },
+      {
+        "en": "JPG",
+        "ru": "JPG",
+        "tg": "JPG"
+      },
+      {
+        "en": "PNG",
+        "ru": "PNG",
+        "tg": "PNG"
+      }
+    ],
+    "answer": 0
+  },
+  "l06-css-intro-q01": {
+    "question": {
+      "en": "CSS stands for?",
+      "ru": "Что такое CSS?",
+      "tg": "CSS чӣ маъно дорад?"
+    },
+    "choices": [
+      {
+        "en": "Cascading Style Sheets",
+        "ru": "Cascading Style Sheets",
+        "tg": "Cascading Style Sheets"
+      },
+      {
+        "en": "Creative Style Sheets",
+        "ru": "Creative Style Sheets",
+        "tg": "Creative Style Sheets"
+      },
+      {
+        "en": "Colorful Style Sheets",
+        "ru": "Colorful Style Sheets",
+        "tg": "Colorful Style Sheets"
+      }
+    ],
+    "answer": 0
+  },
+  "l06-css-intro-q02": {
+    "question": {
+      "en": "External CSS location?",
+      "ru": "Где внешние стили?",
+      "tg": "Ҷойгиршавии CSS-и берунӣ?"
+    },
+    "choices": [
+      {
+        "en": "<head>",
+        "ru": "<head>",
+        "tg": "<head>"
+      },
+      {
+        "en": "<body>",
+        "ru": "<body>",
+        "tg": "<body>"
+      },
+      {
+        "en": "Footer",
+        "ru": "Футер",
+        "tg": "Поёни саҳифа"
+      }
+    ],
+    "answer": 0
+  },
+  "l06-css-intro-q03": {
+    "question": {
+      "en": "Internal CSS tag?",
+      "ru": "Тег внутренних стилей?",
+      "tg": "Теги CSS-и дохилӣ?"
+    },
+    "choices": [
+      {
+        "en": "<style>",
+        "ru": "<style>",
+        "tg": "<style>"
+      },
+      {
+        "en": "<css>",
+        "ru": "<css>",
+        "tg": "<css>"
+      },
+      {
+        "en": "<link>",
+        "ru": "<link>",
+        "tg": "<link>"
+      }
+    ],
+    "answer": 0
+  },
+  "l06-css-intro-q04": {
+    "question": {
+      "en": "Inline CSS attribute?",
+      "ru": "Атрибут для инлайн стилей?",
+      "tg": "Атрибути CSS-и дохилӣ?"
+    },
+    "choices": [
+      {
+        "en": "style",
+        "ru": "style",
+        "tg": "style"
+      },
+      {
+        "en": "class",
+        "ru": "class",
+        "tg": "class"
+      },
+      {
+        "en": "id",
+        "ru": "id",
+        "tg": "id"
+      }
+    ],
+    "answer": 0
+  },
+  "l06-css-intro-q05": {
+    "question": {
+      "en": "Correct syntax?",
+      "ru": "Верный синтаксис?",
+      "tg": "Синтаксиси дуруст?"
+    },
+    "choices": [
+      {
+        "en": "body {color: black;}",
+        "ru": "body {color: black;}",
+        "tg": "body {color: black;}"
+      },
+      {
+        "en": "{body;color:black;}",
+        "ru": "{body;color:black;}",
+        "tg": "{body;color:black;}"
+      },
+      {
+        "en": "body:color=black;",
+        "ru": "body:color=black;",
+        "tg": "body:color=black;"
+      }
+    ],
+    "answer": 0
+  },
+  "l06-css-intro-q06": {
+    "question": {
+      "en": "CSS comment?",
+      "ru": "Комментарий в CSS?",
+      "tg": "Шарҳ дар CSS?"
+    },
+    "choices": [
+      {
+        "en": "/* ... */",
+        "ru": "/* ... */",
+        "tg": "/* ... */"
+      },
+      {
+        "en": "// ...",
+        "ru": "// ...",
+        "tg": "// ..."
+      },
+      {
+        "en": "# ...",
+        "ru": "# ...",
+        "tg": "# ..."
+      }
+    ],
+    "answer": 0
+  },
+  "l06-css-intro-q07": {
+    "question": {
+      "en": "Background color?",
+      "ru": "Цвет фона?",
+      "tg": "Ранги замина?"
+    },
+    "choices": [
+      {
+        "en": "background-color",
+        "ru": "background-color",
+        "tg": "background-color"
+      },
+      {
+        "en": "bgcolor",
+        "ru": "bgcolor",
+        "tg": "bgcolor"
+      },
+      {
+        "en": "color",
+        "ru": "color",
+        "tg": "color"
+      }
+    ],
+    "answer": 0
+  },
+  "l06-css-intro-q08": {
+    "question": {
+      "en": "Text color?",
+      "ru": "Цвет текста?",
+      "tg": "Ранги матн?"
+    },
+    "choices": [
+      {
+        "en": "color",
+        "ru": "color",
+        "tg": "color"
+      },
+      {
+        "en": "text-color",
+        "ru": "text-color",
+        "tg": "text-color"
+      },
+      {
+        "en": "font-color",
+        "ru": "font-color",
+        "tg": "font-color"
+      }
+    ],
+    "answer": 0
+  },
+  "l06-css-intro-q09": {
+    "question": {
+      "en": "Text size?",
+      "ru": "Размер текста?",
+      "tg": "Андозаи матн?"
+    },
+    "choices": [
+      {
+        "en": "font-size",
+        "ru": "font-size",
+        "tg": "font-size"
+      },
+      {
+        "en": "text-size",
+        "ru": "text-size",
+        "tg": "text-size"
+      },
+      {
+        "en": "style-size",
+        "ru": "style-size",
+        "tg": "style-size"
+      }
+    ],
+    "answer": 0
+  },
+  "l06-css-intro-q10": {
+    "question": {
+      "en": "Text alignment?",
+      "ru": "Выравнивание текста?",
+      "tg": "Росткунии матн?"
+    },
+    "choices": [
+      {
+        "en": "text-align",
+        "ru": "text-align",
+        "tg": "text-align"
+      },
+      {
+        "en": "align",
+        "ru": "align",
+        "tg": "align"
+      },
+      {
+        "en": "pos-align",
+        "ru": "pos-align",
+        "tg": "pos-align"
+      }
+    ],
+    "answer": 0
+  },
+  "l07-selectors-q01": {
+    "question": {
+      "en": "ID selector?",
+      "ru": "Селектор ID?",
+      "tg": "Селектори ID?"
+    },
+    "choices": [
+      {
+        "en": "#demo",
+        "ru": "#demo",
+        "tg": "#demo"
+      },
+      {
+        "en": ".demo",
+        "ru": ".demo",
+        "tg": ".demo"
+      },
+      {
+        "en": "demo",
+        "ru": "demo",
+        "tg": "demo"
+      }
+    ],
+    "answer": 0
+  },
+  "l07-selectors-q02": {
+    "question": {
+      "en": "Class selector?",
+      "ru": "Селектор класса?",
+      "tg": "Селектори класс?"
+    },
+    "choices": [
+      {
+        "en": ".test",
+        "ru": ".test",
+        "tg": ".test"
+      },
+      {
+        "en": "#test",
+        "ru": "#test",
+        "tg": "#test"
+      },
+      {
+        "en": "test",
+        "ru": "test",
+        "tg": "test"
+      }
+    ],
+    "answer": 0
+  },
+  "l07-selectors-q03": {
+    "question": {
+      "en": "All elements?",
+      "ru": "Все элементы?",
+      "tg": "Ҳама унсурҳо?"
+    },
+    "choices": [
+      {
+        "en": "*",
+        "ru": "*",
+        "tg": "*"
+      },
+      {
+        "en": ".",
+        "ru": ".",
+        "tg": "."
+      },
+      {
+        "en": "all",
+        "ru": "all",
+        "tg": "all"
+      }
+    ],
+    "answer": 0
+  },
+  "l07-selectors-q04": {
+    "question": {
+      "en": "Direct child?",
+      "ru": "Прямой потомок?",
+      "tg": "Фарзанди мустақим?"
+    },
+    "choices": [
+      {
+        "en": ">",
+        "ru": ">",
+        "tg": ">"
+      },
+      {
+        "en": "+",
+        "ru": "+",
+        "tg": "+"
+      },
+      {
+        "en": "~",
+        "ru": "~",
+        "tg": "~"
+      }
+    ],
+    "answer": 0
+  },
+  "l07-selectors-q05": {
+    "question": {
+      "en": "Adjacent sibling?",
+      "ru": "Соседний элемент?",
+      "tg": "Ҳамсояи наздик?"
+    },
+    "choices": [
+      {
+        "en": "+",
+        "ru": "+",
+        "tg": "+"
+      },
+      {
+        "en": "~",
+        "ru": "~",
+        "tg": "~"
+      },
+      {
+        "en": ">",
+        "ru": ">",
+        "tg": ">"
+      }
+    ],
+    "answer": 0
+  },
+  "l07-selectors-q06": {
+    "question": {
+      "en": "Which pseudo-class matches a pointer hovering over a link?",
+      "ru": "Какой псевдокласс срабатывает при наведении указателя на ссылку?",
+      "tg": "Кадом псевдосинф ҳангоми болои пайванд бурдани нишондиҳанда фаъол мешавад?"
+    },
+    "choices": [
+      {
+        "en": ":hover",
+        "ru": ":hover",
+        "tg": ":hover"
+      },
+      {
+        "en": ":focus",
+        "ru": ":focus",
+        "tg": ":focus"
+      },
+      {
+        "en": ":active",
+        "ru": ":active",
+        "tg": ":active"
+      }
+    ],
+    "answer": 0
+  },
+  "l07-selectors-q07": {
+    "question": {
+      "en": "First child?",
+      "ru": "Первый потомок?",
+      "tg": "Фарзанди аввал?"
+    },
+    "choices": [
+      {
+        "en": ":first-child",
+        "ru": ":first-child",
+        "tg": ":first-child"
+      },
+      {
+        "en": ":one",
+        "ru": ":one",
+        "tg": ":one"
+      },
+      {
+        "en": ":first",
+        "ru": ":first",
+        "tg": ":first"
+      }
+    ],
+    "answer": 0
+  },
+  "l07-selectors-q08": {
+    "question": {
+      "en": "Last child?",
+      "ru": "Последний потомок?",
+      "tg": "Фарзанди охирин?"
+    },
+    "choices": [
+      {
+        "en": ":last-child",
+        "ru": ":last-child",
+        "tg": ":last-child"
+      },
+      {
+        "en": ":end",
+        "ru": ":end",
+        "tg": ":end"
+      },
+      {
+        "en": ":final",
+        "ru": ":final",
+        "tg": ":final"
+      }
+    ],
+    "answer": 0
+  },
+  "l07-selectors-q09": {
+    "question": {
+      "en": "Active link?",
+      "ru": "Активная ссылка?",
+      "tg": "Пайванди фаъол?"
+    },
+    "choices": [
+      {
+        "en": ":active",
+        "ru": ":active",
+        "tg": ":active"
+      },
+      {
+        "en": ":link",
+        "ru": ":link",
+        "tg": ":link"
+      },
+      {
+        "en": ":visited",
+        "ru": ":visited",
+        "tg": ":visited"
+      }
+    ],
+    "answer": 0
+  },
+  "l07-selectors-q10": {
+    "question": {
+      "en": "Multiple classes?",
+      "ru": "Несколько классов?",
+      "tg": "Чанд класс?"
+    },
+    "choices": [
+      {
+        "en": ".a.b",
+        "ru": ".a.b",
+        "tg": ".a.b"
+      },
+      {
+        "en": ".a .b",
+        "ru": ".a .b",
+        "tg": ".a .b"
+      },
+      {
+        "en": ".a, .b",
+        "ru": ".a, .b",
+        "tg": ".a, .b"
+      }
+    ],
+    "answer": 0
+  },
+  "l08-box-model-q01": {
+    "question": {
+      "en": "Inside space?",
+      "ru": "Внутренний отступ?",
+      "tg": "Фосилаи дохилӣ?"
+    },
+    "choices": [
+      {
+        "en": "padding",
+        "ru": "padding",
+        "tg": "padding"
+      },
+      {
+        "en": "margin",
+        "ru": "margin",
+        "tg": "margin"
+      },
+      {
+        "en": "border",
+        "ru": "border",
+        "tg": "border"
+      }
+    ],
+    "answer": 0
+  },
+  "l08-box-model-q02": {
+    "question": {
+      "en": "Outside space?",
+      "ru": "Внешний отступ?",
+      "tg": "Фосилаи берунӣ?"
+    },
+    "choices": [
+      {
+        "en": "margin",
+        "ru": "margin",
+        "tg": "margin"
+      },
+      {
+        "en": "padding",
+        "ru": "padding",
+        "tg": "padding"
+      },
+      {
+        "en": "border",
+        "ru": "border",
+        "tg": "border"
+      }
+    ],
+    "answer": 0
+  },
+  "l08-box-model-q03": {
+    "question": {
+      "en": "Box components?",
+      "ru": "Состав бокса?",
+      "tg": "Қисмҳои бокс?"
+    },
+    "choices": [
+      {
+        "en": "Margin, Border, Padding, Content",
+        "ru": "Margin, Border, Padding, Content",
+        "tg": "Margin, Border, Padding, Content"
+      },
+      {
+        "en": "Width, Height",
+        "ru": "Width, Height",
+        "tg": "Width, Height"
+      },
+      {
+        "en": "HTML, CSS",
+        "ru": "HTML, CSS",
+        "tg": "HTML, CSS"
+      }
+    ],
+    "answer": 0
+  },
+  "l08-box-model-q04": {
+    "question": {
+      "en": "Width property?",
+      "ru": "Свойство ширины?",
+      "tg": "Хосияти васеъгӣ?"
+    },
+    "choices": [
+      {
+        "en": "width",
+        "ru": "width",
+        "tg": "width"
+      },
+      {
+        "en": "size",
+        "ru": "size",
+        "tg": "size"
+      },
+      {
+        "en": "wt",
+        "ru": "wt",
+        "tg": "wt"
+      }
+    ],
+    "answer": 0
+  },
+  "l08-box-model-q05": {
+    "question": {
+      "en": "Border box?",
+      "ru": "Border box?",
+      "tg": "Border box?"
+    },
+    "choices": [
+      {
+        "en": "Includes padding",
+        "ru": "Включает отступы",
+        "tg": "Фосиларо дар бар мегирад"
+      },
+      {
+        "en": "Excludes padding",
+        "ru": "Исключает отступы",
+        "tg": "Фосиларо дар бар намегирад"
+      },
+      {
+        "en": "No border",
+        "ru": "Без границ",
+        "tg": "Бе сарҳад"
+      }
+    ],
+    "answer": 0
+  },
+  "l08-box-model-q06": {
+    "question": {
+      "en": "Center block?",
+      "ru": "Центрирование?",
+      "tg": "Марказонидани блок?"
+    },
+    "choices": [
+      {
+        "en": "margin: 0 auto",
+        "ru": "margin: 0 auto",
+        "tg": "margin: 0 auto"
+      },
+      {
+        "en": "align: center",
+        "ru": "align: center",
+        "tg": "align: center"
+      },
+      {
+        "en": "float: center",
+        "ru": "float: center",
+        "tg": "float: center"
+      }
+    ],
+    "answer": 0
+  },
+  "l08-box-model-q07": {
+    "question": {
+      "en": "Display block?",
+      "ru": "Блочный элемент?",
+      "tg": "Элементи блокӣ?"
+    },
+    "choices": [
+      {
+        "en": "display: block",
+        "ru": "display: block",
+        "tg": "display: block"
+      },
+      {
+        "en": "display: inline",
+        "ru": "display: inline",
+        "tg": "display: inline"
+      },
+      {
+        "en": "display: none",
+        "ru": "display: none",
+        "tg": "display: none"
+      }
+    ],
+    "answer": 0
+  },
+  "l08-box-model-q08": {
+    "question": {
+      "en": "Hide element?",
+      "ru": "Скрыть элемент?",
+      "tg": "Пинҳон кардани унсур?"
+    },
+    "choices": [
+      {
+        "en": "display: none",
+        "ru": "display: none",
+        "tg": "display: none"
+      },
+      {
+        "en": "display: hide",
+        "ru": "display: hide",
+        "tg": "display: hide"
+      },
+      {
+        "en": "visibility: off",
+        "ru": "visibility: off",
+        "tg": "visibility: off"
+      }
+    ],
+    "answer": 0
+  },
+  "l08-box-model-q09": {
+    "question": {
+      "en": "Border line?",
+      "ru": "Линия границы?",
+      "tg": "Хати сарҳад?"
+    },
+    "choices": [
+      {
+        "en": "border",
+        "ru": "border",
+        "tg": "border"
+      },
+      {
+        "en": "outline",
+        "ru": "outline",
+        "tg": "outline"
+      },
+      {
+        "en": "line",
+        "ru": "line",
+        "tg": "line"
+      }
+    ],
+    "answer": 0
+  },
+  "l08-box-model-q10": {
+    "question": {
+      "en": "Default width?",
+      "ru": "Ширина по умолчанию?",
+      "tg": "Васеъгии пешфарз?"
+    },
+    "choices": [
+      {
+        "en": "auto",
+        "ru": "auto",
+        "tg": "auto"
+      },
+      {
+        "en": "100%",
+        "ru": "100%",
+        "tg": "100%"
+      },
+      {
+        "en": "0",
+        "ru": "0",
+        "tg": "0"
+      }
+    ],
+    "answer": 0
+  },
+  "l09-fonts-q01": {
+    "question": {
+      "en": "Font family?",
+      "ru": "Семейство шрифтов?",
+      "tg": "Оилаи шрифтҳо?"
+    },
+    "choices": [
+      {
+        "en": "font-family",
+        "ru": "font-family",
+        "tg": "font-family"
+      },
+      {
+        "en": "font-type",
+        "ru": "font-type",
+        "tg": "font-type"
+      },
+      {
+        "en": "font-style",
+        "ru": "font-style",
+        "tg": "font-style"
+      }
+    ],
+    "answer": 0
+  },
+  "l09-fonts-q02": {
+    "question": {
+      "en": "Bold text?",
+      "ru": "Жирность?",
+      "tg": "Ғафсии матн?"
+    },
+    "choices": [
+      {
+        "en": "font-weight",
+        "ru": "font-weight",
+        "tg": "font-weight"
+      },
+      {
+        "en": "font-bold",
+        "ru": "font-bold",
+        "tg": "font-bold"
+      },
+      {
+        "en": "text-bold",
+        "ru": "text-bold",
+        "tg": "text-bold"
+      }
+    ],
+    "answer": 0
+  },
+  "l09-fonts-q03": {
+    "question": {
+      "en": "Italic text?",
+      "ru": "Курсив?",
+      "tg": "Матни каҷ?"
+    },
+    "choices": [
+      {
+        "en": "font-style",
+        "ru": "font-style",
+        "tg": "font-style"
+      },
+      {
+        "en": "font-weight",
+        "ru": "font-weight",
+        "tg": "font-weight"
+      },
+      {
+        "en": "text-style",
+        "ru": "text-style",
+        "tg": "text-style"
+      }
+    ],
+    "answer": 0
+  },
+  "l09-fonts-q04": {
+    "question": {
+      "en": "Uppercase?",
+      "ru": "Верхний регистр?",
+      "tg": "Ҳарфҳои калон?"
+    },
+    "choices": [
+      {
+        "en": "text-transform",
+        "ru": "text-transform",
+        "tg": "text-transform"
+      },
+      {
+        "en": "text-style",
+        "ru": "text-style",
+        "tg": "text-style"
+      },
+      {
+        "en": "font-case",
+        "ru": "font-case",
+        "tg": "font-case"
+      }
+    ],
+    "answer": 0
+  },
+  "l09-fonts-q05": {
+    "question": {
+      "en": "Underline remove?",
+      "ru": "Убрать черту?",
+      "tg": "Хатти поёнро гиред?"
+    },
+    "choices": [
+      {
+        "en": "text-decoration: none",
+        "ru": "text-decoration: none",
+        "tg": "text-decoration: none"
+      },
+      {
+        "en": "text-line: none",
+        "ru": "text-line: none",
+        "tg": "text-line: none"
+      },
+      {
+        "en": "font-decoration: none",
+        "ru": "font-decoration: none",
+        "tg": "font-decoration: none"
+      }
+    ],
+    "answer": 0
+  },
+  "l09-fonts-q06": {
+    "question": {
+      "en": "Relative unit?",
+      "ru": "Относительный юнит?",
+      "tg": "Воҳиди нисбӣ?"
+    },
+    "choices": [
+      {
+        "en": "rem",
+        "ru": "rem",
+        "tg": "rem"
+      },
+      {
+        "en": "px",
+        "ru": "px",
+        "tg": "px"
+      },
+      {
+        "en": "pt",
+        "ru": "pt",
+        "tg": "pt"
+      }
+    ],
+    "answer": 0
+  },
+  "l09-fonts-q07": {
+    "question": {
+      "en": "Line height?",
+      "ru": "Межстрочный интервал?",
+      "tg": "Баландии сатр?"
+    },
+    "choices": [
+      {
+        "en": "line-height",
+        "ru": "line-height",
+        "tg": "line-height"
+      },
+      {
+        "en": "text-height",
+        "ru": "text-height",
+        "tg": "text-height"
+      },
+      {
+        "en": "spacing",
+        "ru": "spacing",
+        "tg": "spacing"
+      }
+    ],
+    "answer": 0
+  },
+  "l09-fonts-q08": {
+    "question": {
+      "en": "Letter spacing?",
+      "ru": "Интервал букв?",
+      "tg": "Фосилаи ҳарфҳо?"
+    },
+    "choices": [
+      {
+        "en": "letter-spacing",
+        "ru": "letter-spacing",
+        "tg": "letter-spacing"
+      },
+      {
+        "en": "word-spacing",
+        "ru": "word-spacing",
+        "tg": "word-spacing"
+      },
+      {
+        "en": "font-spacing",
+        "ru": "font-spacing",
+        "tg": "font-spacing"
+      }
+    ],
+    "answer": 0
+  },
+  "l09-fonts-q09": {
+    "question": {
+      "en": "Generic font?",
+      "ru": "Общий шрифт?",
+      "tg": "Шрифти умумӣ?"
+    },
+    "choices": [
+      {
+        "en": "sans-serif",
+        "ru": "sans-serif",
+        "tg": "sans-serif"
+      },
+      {
+        "en": "arial",
+        "ru": "arial",
+        "tg": "arial"
+      },
+      {
+        "en": "custom",
+        "ru": "custom",
+        "tg": "custom"
+      }
+    ],
+    "answer": 0
+  },
+  "l09-fonts-q10": {
+    "question": {
+      "en": "Color property?",
+      "ru": "Свойство цвета?",
+      "tg": "Хосияти ранг?"
+    },
+    "choices": [
+      {
+        "en": "color",
+        "ru": "color",
+        "tg": "color"
+      },
+      {
+        "en": "text-color",
+        "ru": "text-color",
+        "tg": "text-color"
+      },
+      {
+        "en": "font-color",
+        "ru": "font-color",
+        "tg": "font-color"
+      }
+    ],
+    "answer": 0
+  },
+  "l10-flexbox-q01": {
+    "question": {
+      "en": "Enable flex?",
+      "ru": "Включить flex?",
+      "tg": "Фаъол кардани flex?"
+    },
+    "choices": [
+      {
+        "en": "display: flex",
+        "ru": "display: flex",
+        "tg": "display: flex"
+      },
+      {
+        "en": "display: block",
+        "ru": "display: block",
+        "tg": "display: block"
+      },
+      {
+        "en": "display: grid",
+        "ru": "display: grid",
+        "tg": "display: grid"
+      }
+    ],
+    "answer": 0
+  },
+  "l10-flexbox-q02": {
+    "question": {
+      "en": "Main axis align?",
+      "ru": "Горизонталь?",
+      "tg": "Росткунии меҳвари асосӣ?"
+    },
+    "choices": [
+      {
+        "en": "justify-content",
+        "ru": "justify-content",
+        "tg": "justify-content"
+      },
+      {
+        "en": "align-items",
+        "ru": "align-items",
+        "tg": "align-items"
+      },
+      {
+        "en": "align-content",
+        "ru": "align-content",
+        "tg": "align-content"
+      }
+    ],
+    "answer": 0
+  },
+  "l10-flexbox-q03": {
+    "question": {
+      "en": "Cross axis align?",
+      "ru": "Вертикаль?",
+      "tg": "Росткунии меҳвари фаръӣ?"
+    },
+    "choices": [
+      {
+        "en": "align-items",
+        "ru": "align-items",
+        "tg": "align-items"
+      },
+      {
+        "en": "justify-content",
+        "ru": "justify-content",
+        "tg": "justify-content"
+      },
+      {
+        "en": "vertical-align",
+        "ru": "vertical-align",
+        "tg": "vertical-align"
+      }
+    ],
+    "answer": 0
+  },
+  "l10-flexbox-q04": {
+    "question": {
+      "en": "Direction?",
+      "ru": "Направление?",
+      "tg": "Самт?"
+    },
+    "choices": [
+      {
+        "en": "flex-direction",
+        "ru": "flex-direction",
+        "tg": "flex-direction"
+      },
+      {
+        "en": "flex-flow",
+        "ru": "flex-flow",
+        "tg": "flex-flow"
+      },
+      {
+        "en": "direction",
+        "ru": "direction",
+        "tg": "direction"
+      }
+    ],
+    "answer": 0
+  },
+  "l10-flexbox-q05": {
+    "question": {
+      "en": "Flex wrap?",
+      "ru": "Перенос строк?",
+      "tg": "Печонидани flex?"
+    },
+    "choices": [
+      {
+        "en": "flex-wrap",
+        "ru": "flex-wrap",
+        "tg": "flex-wrap"
+      },
+      {
+        "en": "flex-flow",
+        "ru": "flex-flow",
+        "tg": "flex-flow"
+      },
+      {
+        "en": "wrap",
+        "ru": "wrap",
+        "tg": "wrap"
+      }
+    ],
+    "answer": 0
+  },
+  "l10-flexbox-q06": {
+    "question": {
+      "en": "Center both?",
+      "ru": "Центр по обоим осям?",
+      "tg": "Марказонии комил?"
+    },
+    "choices": [
+      {
+        "en": "justify and align center",
+        "ru": "justify and align center",
+        "tg": "justify and align center"
+      },
+      {
+        "en": "text-align center",
+        "ru": "text-align center",
+        "tg": "text-align center"
+      },
+      {
+        "en": "margin auto",
+        "ru": "margin auto",
+        "tg": "margin auto"
+      }
+    ],
+    "answer": 0
+  },
+  "l10-flexbox-q07": {
+    "question": {
+      "en": "Which property controls how a flex item grows?",
+      "ru": "Какое свойство управляет ростом flex-элемента?",
+      "tg": "Кадом хосият калоншавии унсури flex-ро идора мекунад?"
+    },
+    "choices": [
+      {
+        "en": "flex-grow",
+        "ru": "flex-grow",
+        "tg": "flex-grow"
+      },
+      {
+        "en": "flex-shrink",
+        "ru": "flex-shrink",
+        "tg": "flex-shrink"
+      },
+      {
+        "en": "flex-basis",
+        "ru": "flex-basis",
+        "tg": "flex-basis"
+      }
+    ],
+    "answer": 0
+  },
+  "l10-flexbox-q08": {
+    "question": {
+      "en": "Flex order?",
+      "ru": "Порядок?",
+      "tg": "Тартиби flex?"
+    },
+    "choices": [
+      {
+        "en": "order",
+        "ru": "order",
+        "tg": "order"
+      },
+      {
+        "en": "rank",
+        "ru": "rank",
+        "tg": "rank"
+      },
+      {
+        "en": "sort",
+        "ru": "sort",
+        "tg": "sort"
+      }
+    ],
+    "answer": 0
+  },
+  "l10-flexbox-q09": {
+    "question": {
+      "en": "Default direction?",
+      "ru": "Самт бо пешфарз?",
+      "tg": "Самт бо пешфарз?"
+    },
+    "choices": [
+      {
+        "en": "row",
+        "ru": "row",
+        "tg": "row"
+      },
+      {
+        "en": "column",
+        "ru": "column",
+        "tg": "column"
+      },
+      {
+        "en": "none",
+        "ru": "none",
+        "tg": "none"
+      }
+    ],
+    "answer": 0
+  },
+  "l10-flexbox-q10": {
+    "question": {
+      "en": "Gap between?",
+      "ru": "Интервал?",
+      "tg": "Фосилаи байни?"
+    },
+    "choices": [
+      {
+        "en": "gap",
+        "ru": "gap",
+        "tg": "gap"
+      },
+      {
+        "en": "spacing",
+        "ru": "spacing",
+        "tg": "spacing"
+      },
+      {
+        "en": "margin",
+        "ru": "margin",
+        "tg": "margin"
+      }
+    ],
+    "answer": 0
+  },
+  "l11-grid-q01": {
+    "question": {
+      "en": "Enable grid?",
+      "ru": "Включить grid?",
+      "tg": "Фаъол кардани grid?"
+    },
+    "choices": [
+      {
+        "en": "display: grid",
+        "ru": "display: grid",
+        "tg": "display: grid"
+      },
+      {
+        "en": "display: flex",
+        "ru": "display: flex",
+        "tg": "display: flex"
+      },
+      {
+        "en": "display: table",
+        "ru": "display: table",
+        "tg": "display: table"
+      }
+    ],
+    "answer": 0
+  },
+  "l11-grid-q02": {
+    "question": {
+      "en": "Column tracks?",
+      "ru": "Колонки?",
+      "tg": "Сутунҳои grid?"
+    },
+    "choices": [
+      {
+        "en": "grid-template-columns",
+        "ru": "grid-template-columns",
+        "tg": "grid-template-columns"
+      },
+      {
+        "en": "grid-columns",
+        "ru": "grid-columns",
+        "tg": "grid-columns"
+      },
+      {
+        "en": "columns",
+        "ru": "columns",
+        "tg": "columns"
+      }
+    ],
+    "answer": 0
+  },
+  "l11-grid-q03": {
+    "question": {
+      "en": "Grid unit?",
+      "ru": "Юнит сетки?",
+      "tg": "Воҳиди grid?"
+    },
+    "choices": [
+      {
+        "en": "fr",
+        "ru": "fr",
+        "tg": "fr"
+      },
+      {
+        "en": "px",
+        "ru": "px",
+        "tg": "px"
+      },
+      {
+        "en": "%",
+        "ru": "%",
+        "tg": "%"
+      }
+    ],
+    "answer": 0
+  },
+  "l11-grid-q04": {
+    "question": {
+      "en": "Grid gap?",
+      "ru": "Интервал сетки?",
+      "tg": "Фосилаи grid?"
+    },
+    "choices": [
+      {
+        "en": "gap",
+        "ru": "gap",
+        "tg": "gap"
+      },
+      {
+        "en": "spacing",
+        "ru": "spacing",
+        "tg": "spacing"
+      },
+      {
+        "en": "grid-gap",
+        "ru": "grid-gap",
+        "tg": "grid-gap"
+      }
+    ],
+    "answer": 0
+  },
+  "l11-grid-q05": {
+    "question": {
+      "en": "Area names?",
+      "ru": "Имена областей?",
+      "tg": "Номҳои минтақаҳо?"
+    },
+    "choices": [
+      {
+        "en": "grid-template-areas",
+        "ru": "grid-template-areas",
+        "tg": "grid-template-areas"
+      },
+      {
+        "en": "grid-areas",
+        "ru": "grid-areas",
+        "tg": "grid-areas"
+      },
+      {
+        "en": "areas",
+        "ru": "areas",
+        "tg": "areas"
+      }
+    ],
+    "answer": 0
+  },
+  "l11-grid-q06": {
+    "question": {
+      "en": "Which properties together align grid items along both axes?",
+      "ru": "Какие свойства вместе выравнивают элементы сетки по обеим осям?",
+      "tg": "Кадом хосиятҳо якҷоя унсурҳои шабакаро аз рӯи ҳар ду меҳвар баробар мекунанд?"
+    },
+    "choices": [
+      {
+        "en": "align-items",
+        "ru": "align-items",
+        "tg": "align-items"
+      },
+      {
+        "en": "justify-items",
+        "ru": "justify-items",
+        "tg": "justify-items"
+      },
+      {
+        "en": "Both",
+        "ru": "Оба",
+        "tg": "Ҳарду"
+      }
+    ],
+    "answer": 2
+  },
+  "l11-grid-q07": {
+    "question": {
+      "en": "How can a grid item span two columns?",
+      "ru": "Как растянуть элемент сетки на два столбца?",
+      "tg": "Чӣ тавр унсури шабакаро ба ду сутун дароз кардан мумкин аст?"
+    },
+    "choices": [
+      {
+        "en": "grid-column: span 2",
+        "ru": "grid-column: span 2",
+        "tg": "grid-column: span 2"
+      },
+      {
+        "en": "colspan: 2",
+        "ru": "colspan: 2",
+        "tg": "colspan: 2"
+      },
+      {
+        "en": "merge: 2",
+        "ru": "merge: 2",
+        "tg": "merge: 2"
+      }
+    ],
+    "answer": 0
+  },
+  "l11-grid-q08": {
+    "question": {
+      "en": "Row tracks?",
+      "ru": "Строки?",
+      "tg": "Сатрҳои grid?"
+    },
+    "choices": [
+      {
+        "en": "grid-template-rows",
+        "ru": "grid-template-rows",
+        "tg": "grid-template-rows"
+      },
+      {
+        "en": "grid-rows",
+        "ru": "grid-rows",
+        "tg": "grid-rows"
+      },
+      {
+        "en": "rows",
+        "ru": "rows",
+        "tg": "rows"
+      }
+    ],
+    "answer": 0
+  },
+  "l11-grid-q09": {
+    "question": {
+      "en": "Nested grids?",
+      "ru": "Вложенные сетки?",
+      "tg": "Сеткаҳои дохилӣ?"
+    },
+    "choices": [
+      {
+        "en": "Yes",
+        "ru": "Да",
+        "tg": "Ҳа"
+      },
+      {
+        "en": "No",
+        "ru": "Нет",
+        "tg": "Не"
+      },
+      {
+        "en": "Only 1",
+        "ru": "Только 1",
+        "tg": "Танҳо якто"
+      }
+    ],
+    "answer": 0
+  },
+  "l11-grid-q10": {
+    "question": {
+      "en": "Which CSS shorthand defines a grid?",
+      "ru": "Какое сокращённое свойство CSS задаёт сетку?",
+      "tg": "Кадом хосияти кӯтоҳи CSS шабакаро муайян мекунад?"
+    },
+    "choices": [
+      {
+        "en": "grid",
+        "ru": "grid",
+        "tg": "grid"
+      },
+      {
+        "en": "gt",
+        "ru": "gt",
+        "tg": "gt"
+      },
+      {
+        "en": "layout",
+        "ru": "layout",
+        "tg": "layout"
+      }
+    ],
+    "answer": 0
+  },
+  "l12-responsive-q01": {
+    "question": {
+      "en": "RWD stands for?",
+      "ru": "Что такое RWD?",
+      "tg": "RWD чӣ маъно дорад?"
+    },
+    "choices": [
+      {
+        "en": "Responsive Web Design",
+        "ru": "Responsive Web Design",
+        "tg": "Responsive Web Design"
+      },
+      {
+        "en": "Rapid Web Development",
+        "ru": "Rapid Web Development",
+        "tg": "Rapid Web Development"
+      },
+      {
+        "en": "Real Web Design",
+        "ru": "Real Web Design",
+        "tg": "Real Web Design"
+      }
+    ],
+    "answer": 0
+  },
+  "l12-responsive-q02": {
+    "question": {
+      "en": "Viewport meta?",
+      "ru": "Meta viewport?",
+      "tg": "Meta viewport?"
+    },
+    "choices": [
+      {
+        "en": "Essential",
+        "ru": "Обязательно",
+        "tg": "Ҳатмӣ"
+      },
+      {
+        "en": "Optional",
+        "ru": "Опционально",
+        "tg": "Ихтиёрӣ"
+      },
+      {
+        "en": "Useless",
+        "ru": "Бесполезно",
+        "tg": "Бефоида"
+      }
+    ],
+    "answer": 0
+  },
+  "l12-responsive-q03": {
+    "question": {
+      "en": "Media Query tag?",
+      "ru": "Тег медиа-запроса?",
+      "tg": "Теги дархости медиа?"
+    },
+    "choices": [
+      {
+        "en": "@media",
+        "ru": "@media",
+        "tg": "@media"
+      },
+      {
+        "en": "@query",
+        "ru": "@query",
+        "tg": "@query"
+      },
+      {
+        "en": "@responsive",
+        "ru": "@responsive",
+        "tg": "@responsive"
+      }
+    ],
+    "answer": 0
+  },
+  "l12-responsive-q04": {
+    "question": {
+      "en": "Which media condition includes widths up to and including 600px?",
+      "ru": "Какое условие медиазапроса включает ширину до 600px включительно?",
+      "tg": "Кадом шарти медиадархост паҳноии то 600px-ро бо худи 600px дар бар мегирад?"
+    },
+    "choices": [
+      {
+        "en": "(max-width: 600px)",
+        "ru": "(max-width: 600px)",
+        "tg": "(max-width: 600px)"
+      },
+      {
+        "en": "(width < 600)",
+        "ru": "(width < 600)",
+        "tg": "(width < 600)"
+      },
+      {
+        "en": "600px",
+        "ru": "600px",
+        "tg": "600px"
+      }
+    ],
+    "answer": 0
+  },
+  "l12-responsive-q05": {
+    "question": {
+      "en": "Viewport unit?",
+      "ru": "Юнит вьюпорта?",
+      "tg": "Воҳиди viewport?"
+    },
+    "choices": [
+      {
+        "en": "vw",
+        "ru": "vw",
+        "tg": "vw"
+      },
+      {
+        "en": "vh",
+        "ru": "vh",
+        "tg": "vh"
+      },
+      {
+        "en": "Both",
+        "ru": "Оба",
+        "tg": "Ҳарду"
+      }
+    ],
+    "answer": 2
+  },
+  "l12-responsive-q06": {
+    "question": {
+      "en": "Mobile-first?",
+      "ru": "Сначала мобильные?",
+      "tg": "Аввал мобилӣ?"
+    },
+    "choices": [
+      {
+        "en": "True",
+        "ru": "Верно",
+        "tg": "Дуруст"
+      },
+      {
+        "en": "False",
+        "ru": "Неверно",
+        "tg": "Нодуруст"
+      },
+      {
+        "en": "Optional",
+        "ru": "Не обязательно",
+        "tg": "Ихтиёрӣ"
+      }
+    ],
+    "answer": 0
+  },
+  "l12-responsive-q07": {
+    "question": {
+      "en": "Which declaration hides an element and removes it from the layout?",
+      "ru": "Как скрыть элемент, чтобы он не занимал места в раскладке?",
+      "tg": "Чӣ тавр унсурро пинҳон кунем, то он дар саҳифа ҷой нагирад?"
+    },
+    "choices": [
+      {
+        "en": "display: none",
+        "ru": "display: none",
+        "tg": "display: none"
+      },
+      {
+        "en": "opacity: 0",
+        "ru": "opacity: 0",
+        "tg": "opacity: 0"
+      },
+      {
+        "en": "width: 0",
+        "ru": "width: 0",
+        "tg": "width: 0"
+      }
+    ],
+    "answer": 0
+  },
+  "l12-responsive-q08": {
+    "question": {
+      "en": "Which declaration caps image width at the width of its container?",
+      "ru": "Как ограничить ширину изображения шириной контейнера?",
+      "tg": "Чӣ тавр паҳноии тасвирро бо паҳноии контейнер маҳдуд кунем?"
+    },
+    "choices": [
+      {
+        "en": "max-width: 100%",
+        "ru": "max-width: 100%",
+        "tg": "max-width: 100%"
+      },
+      {
+        "en": "width: 100px",
+        "ru": "width: 100px",
+        "tg": "width: 100px"
+      },
+      {
+        "en": "height: auto",
+        "ru": "height: auto",
+        "tg": "height: auto"
+      }
+    ],
+    "answer": 0
+  },
+  "l12-responsive-q09": {
+    "question": {
+      "en": "Breakpoints?",
+      "ru": "Брейкпоинты?",
+      "tg": "Нуқтаҳои гузариш?"
+    },
+    "choices": [
+      {
+        "en": "Layout changes",
+        "ru": "Макет меняется",
+        "tg": "Тағйири макет"
+      },
+      {
+        "en": "Code breaks",
+        "ru": "Код ломается",
+        "tg": "Хатои код"
+      },
+      {
+        "en": "Page stops",
+        "ru": "Пауза",
+        "tg": "Ист"
+      }
+    ],
+    "answer": 0
+  },
+  "l12-responsive-q10": {
+    "question": {
+      "en": "Percentage width?",
+      "ru": "Ширина в %?",
+      "tg": "Васеъгӣ бо %?"
+    },
+    "choices": [
+      {
+        "en": "Recommended",
+        "ru": "Рекомендуется",
+        "tg": "Тавсия мешавад"
+      },
+      {
+        "en": "Forbidden",
+        "ru": "Запрещено",
+        "tg": "Манъ аст"
+      },
+      {
+        "en": "Useless",
+        "ru": "Бесполезно",
+        "tg": "Бефоида"
+      }
+    ],
+    "answer": 0
+  },
+  "l13-input-forms-q01": {
+    "question": {
+      "en": "Select tag?",
+      "ru": "Тег выбора?",
+      "tg": "Теги интихоб?"
+    },
+    "choices": [
+      {
+        "en": "<select>",
+        "ru": "<select>",
+        "tg": "<select>"
+      },
+      {
+        "en": "<list>",
+        "ru": "<list>",
+        "tg": "<list>"
+      },
+      {
+        "en": "<dropdown>",
+        "ru": "<dropdown>",
+        "tg": "<dropdown>"
+      }
+    ],
+    "answer": 0
+  },
+  "l13-input-forms-q02": {
+    "question": {
+      "en": "Option tag?",
+      "ru": "Тег опции?",
+      "tg": "Теги вариант?"
+    },
+    "choices": [
+      {
+        "en": "<option>",
+        "ru": "<option>",
+        "tg": "<option>"
+      },
+      {
+        "en": "<item>",
+        "ru": "<item>",
+        "tg": "<item>"
+      },
+      {
+        "en": "<choice>",
+        "ru": "<choice>",
+        "tg": "<choice>"
+      }
+    ],
+    "answer": 0
+  },
+  "l13-input-forms-q03": {
+    "question": {
+      "en": "Multi-line text?",
+      "ru": "Многострочный текст?",
+      "tg": "Матни бисёрсатра?"
+    },
+    "choices": [
+      {
+        "en": "<textarea>",
+        "ru": "<textarea>",
+        "tg": "<textarea>"
+      },
+      {
+        "en": "<input type=\"text\">",
+        "ru": "<input type=\"text\">",
+        "tg": "<input type=\"text\">"
+      },
+      {
+        "en": "<text>",
+        "ru": "<text>",
+        "tg": "<text>"
+      }
+    ],
+    "answer": 0
+  },
+  "l13-input-forms-q04": {
+    "question": {
+      "en": "Clickable button?",
+      "ru": "Кнопка?",
+      "tg": "Тугма?"
+    },
+    "choices": [
+      {
+        "en": "<button>",
+        "ru": "<button>",
+        "tg": "<button>"
+      },
+      {
+        "en": "<input type=\"button\">",
+        "ru": "<input type=\"button\">",
+        "tg": "<input type=\"button\">"
+      },
+      {
+        "en": "Both",
+        "ru": "Оба",
+        "tg": "Ҳарду"
+      }
+    ],
+    "answer": 2
+  },
+  "l13-input-forms-q05": {
+    "question": {
+      "en": "Group elements?",
+      "ru": "Группировка?",
+      "tg": "Гурӯҳбандӣ?"
+    },
+    "choices": [
+      {
+        "en": "<fieldset>",
+        "ru": "<fieldset>",
+        "tg": "<fieldset>"
+      },
+      {
+        "en": "<group>",
+        "ru": "<group>",
+        "tg": "<group>"
+      },
+      {
+        "en": "<section>",
+        "ru": "<section>",
+        "tg": "<section>"
+      }
+    ],
+    "answer": 0
+  },
+  "l13-input-forms-q06": {
+    "question": {
+      "en": "Group caption?",
+      "ru": "Подпись группы?",
+      "tg": "Сарлавҳаи гурӯҳ?"
+    },
+    "choices": [
+      {
+        "en": "<legend>",
+        "ru": "<legend>",
+        "tg": "<legend>"
+      },
+      {
+        "en": "<caption>",
+        "ru": "<caption>",
+        "tg": "<caption>"
+      },
+      {
+        "en": "<title>",
+        "ru": "<title>",
+        "tg": "<title>"
+      }
+    ],
+    "answer": 0
+  },
+  "l13-input-forms-q07": {
+    "question": {
+      "en": "Password type?",
+      "ru": "Тип пароля?",
+      "tg": "Намуди парол?"
+    },
+    "choices": [
+      {
+        "en": "password",
+        "ru": "password",
+        "tg": "password"
+      },
+      {
+        "en": "hidden",
+        "ru": "hidden",
+        "tg": "hidden"
+      },
+      {
+        "en": "secure",
+        "ru": "secure",
+        "tg": "secure"
+      }
+    ],
+    "answer": 0
+  },
+  "l13-input-forms-q08": {
+    "question": {
+      "en": "Single choice?",
+      "ru": "Одиночный выбор?",
+      "tg": "Интихоби ягона?"
+    },
+    "choices": [
+      {
+        "en": "radio",
+        "ru": "radio",
+        "tg": "radio"
+      },
+      {
+        "en": "checkbox",
+        "ru": "checkbox",
+        "tg": "checkbox"
+      },
+      {
+        "en": "text",
+        "ru": "text",
+        "tg": "text"
+      }
+    ],
+    "answer": 0
+  },
+  "l13-input-forms-q09": {
+    "question": {
+      "en": "Which input type lets users check several options independently?",
+      "ru": "Какой тип input позволяет отметить несколько независимых вариантов?",
+      "tg": "Кадом навъи input имкон медиҳад, ки якчанд вариант мустақилона интихоб шаванд?"
+    },
+    "choices": [
+      {
+        "en": "checkbox",
+        "ru": "checkbox",
+        "tg": "checkbox"
+      },
+      {
+        "en": "radio",
+        "ru": "radio",
+        "tg": "radio"
+      },
+      {
+        "en": "select",
+        "ru": "select",
+        "tg": "select"
+      }
+    ],
+    "answer": 0
+  },
+  "l13-input-forms-q10": {
+    "question": {
+      "en": "Required field?",
+      "ru": "Обязательное поле?",
+      "tg": "Майдони ҳатмӣ?"
+    },
+    "choices": [
+      {
+        "en": "required",
+        "ru": "required",
+        "tg": "required"
+      },
+      {
+        "en": "must",
+        "ru": "must",
+        "tg": "must"
+      },
+      {
+        "en": "validate",
+        "ru": "validate",
+        "tg": "validate"
+      }
+    ],
+    "answer": 0
+  },
+  "l14-semantic-q01": {
+    "question": {
+      "en": "Semantic HTML?",
+      "ru": "Семантика?",
+      "tg": "HTML-и семантикӣ?"
+    },
+    "choices": [
+      {
+        "en": "Tags with meaning",
+        "ru": "Теги со смыслом",
+        "tg": "Тегҳо бо маъно"
+      },
+      {
+        "en": "Tags for style",
+        "ru": "Теги для стиля",
+        "tg": "Тегҳо барои услуб"
+      },
+      {
+        "en": "Error tags",
+        "ru": "Теги ошибок",
+        "tg": "Тегҳои хато"
+      }
+    ],
+    "answer": 0
+  },
+  "l14-semantic-q02": {
+    "question": {
+      "en": "Header tag?",
+      "ru": "Тег хедера?",
+      "tg": "Теги header?"
+    },
+    "choices": [
+      {
+        "en": "<header>",
+        "ru": "<header>",
+        "tg": "<header>"
+      },
+      {
+        "en": "<top>",
+        "ru": "<top>",
+        "tg": "<top>"
+      },
+      {
+        "en": "<head>",
+        "ru": "<head>",
+        "tg": "<head>"
+      }
+    ],
+    "answer": 0
+  },
+  "l14-semantic-q03": {
+    "question": {
+      "en": "Main content?",
+      "ru": "Главный контент?",
+      "tg": "Мӯҳтавои асосӣ?"
+    },
+    "choices": [
+      {
+        "en": "<main>",
+        "ru": "<main>",
+        "tg": "<main>"
+      },
+      {
+        "en": "<body>",
+        "ru": "<body>",
+        "tg": "<body>"
+      },
+      {
+        "en": "<section>",
+        "ru": "<section>",
+        "tg": "<section>"
+      }
+    ],
+    "answer": 0
+  },
+  "l14-semantic-q04": {
+    "question": {
+      "en": "Footer tag?",
+      "ru": "Тег футера?",
+      "tg": "Теги footer?"
+    },
+    "choices": [
+      {
+        "en": "<footer>",
+        "ru": "<footer>",
+        "tg": "<footer>"
+      },
+      {
+        "en": "<bottom>",
+        "ru": "<bottom>",
+        "tg": "<bottom>"
+      },
+      {
+        "en": "<end>",
+        "ru": "<end>",
+        "tg": "<end>"
+      }
+    ],
+    "answer": 0
+  },
+  "l14-semantic-q05": {
+    "question": {
+      "en": "Nav links?",
+      "ru": "Навигация?",
+      "tg": "Пайвандҳои паймоиш?"
+    },
+    "choices": [
+      {
+        "en": "<nav>",
+        "ru": "<nav>",
+        "tg": "<nav>"
+      },
+      {
+        "en": "<links>",
+        "ru": "<links>",
+        "tg": "<links>"
+      },
+      {
+        "en": "<menu>",
+        "ru": "<menu>",
+        "tg": "<menu>"
+      }
+    ],
+    "answer": 0
+  },
+  "l14-semantic-q06": {
+    "question": {
+      "en": "Article tag?",
+      "ru": "Тег статьи?",
+      "tg": "Теги мақола?"
+    },
+    "choices": [
+      {
+        "en": "<article>",
+        "ru": "<article>",
+        "tg": "<article>"
+      },
+      {
+        "en": "<section>",
+        "ru": "<section>",
+        "tg": "<section>"
+      },
+      {
+        "en": "<div>",
+        "ru": "<div>",
+        "tg": "<div>"
+      }
+    ],
+    "answer": 0
+  },
+  "l14-semantic-q07": {
+    "question": {
+      "en": "Aside content?",
+      "ru": "Боковой контент?",
+      "tg": "Мӯҳтавои иловагӣ?"
+    },
+    "choices": [
+      {
+        "en": "<aside>",
+        "ru": "<aside>",
+        "tg": "<aside>"
+      },
+      {
+        "en": "<sidebar>",
+        "ru": "<sidebar>",
+        "tg": "<sidebar>"
+      },
+      {
+        "en": "<next>",
+        "ru": "<next>",
+        "tg": "<next>"
+      }
+    ],
+    "answer": 0
+  },
+  "l14-semantic-q08": {
+    "question": {
+      "en": "Section tag?",
+      "ru": "Тег секции?",
+      "tg": "Теги қисм?"
+    },
+    "choices": [
+      {
+        "en": "<section>",
+        "ru": "<section>",
+        "tg": "<section>"
+      },
+      {
+        "en": "<div>",
+        "ru": "<div>",
+        "tg": "<div>"
+      },
+      {
+        "en": "<part>",
+        "ru": "<part>",
+        "tg": "<part>"
+      }
+    ],
+    "answer": 0
+  },
+  "l14-semantic-q09": {
+    "question": {
+      "en": "Benefit?",
+      "ru": "Польза?",
+      "tg": "Фоида?"
+    },
+    "choices": [
+      {
+        "en": "SEO and Access",
+        "ru": "SEO и доступность",
+        "tg": "SEO ва дастрасӣ"
+      },
+      {
+        "en": "Colors",
+        "ru": "Цвета",
+        "tg": "Рангҳо"
+      },
+      {
+        "en": "Less code",
+        "ru": "Меньше кода",
+        "tg": "Коди камтар"
+      }
+    ],
+    "answer": 0
+  },
+  "l14-semantic-q10": {
+    "question": {
+      "en": "Is div semantic?",
+      "ru": "div семантичен?",
+      "tg": "Оё div семантикӣ аст?"
+    },
+    "choices": [
+      {
+        "en": "No",
+        "ru": "Нет",
+        "tg": "Не"
+      },
+      {
+        "en": "Yes",
+        "ru": "Да",
+        "tg": "Ҳа"
+      },
+      {
+        "en": "Maybe",
+        "ru": "Возможно",
+        "tg": "Шояд"
+      }
+    ],
+    "answer": 0
+  }
+}

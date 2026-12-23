@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import BigInteger, Boolean, Column, DateTime, ForeignKey, Integer, String, UniqueConstraint
 
 from .database import Base
 
@@ -15,6 +15,31 @@ class User(Base):
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class LoginSession(Base):
+    __tablename__ = "login_sessions"
+
+    session_id = Column(String(64), primary_key=True)
+    # Admin identities are configured outside the user table.
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=True, index=True)
+    expires_at = Column(BigInteger, nullable=False, index=True)
+
+
+class QuizAttempt(Base):
+    __tablename__ = "quiz_attempts"
+
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    attempt_id = Column(String(36), primary_key=True)
+    course = Column(String(32), nullable=False)
+    unit_id = Column(String(64), nullable=False)
+    answer = Column(Integer, nullable=False)
+    correct = Column(Boolean, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    # Original response for a replay, even after a later attempt.
+    attempts = Column(Integer)
+    correct_answers = Column(Integer)
+    completed = Column(Boolean)
 
 
 class UnitProgress(Base):

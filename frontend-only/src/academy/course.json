@@ -1,0 +1,608 @@
+[
+  {
+    "id": "php.output",
+    "version": 1,
+    "minutes": 5,
+    "requires": [],
+    "title": {
+      "en": "Your first output",
+      "ru": "Первый вывод",
+      "tg": "Натиҷаи аввалин"
+    },
+    "goal": {
+      "en": "Predict exactly what a PHP script prints.",
+      "ru": "Предскажите точный вывод скрипта PHP.",
+      "tg": "Натиҷаи дақиқи скрипти PHP-ро пешгӯӣ кунед."
+    },
+    "recall": {
+      "en": "What changes if you write a price on a label, then change the price in your notebook?",
+      "ru": "Вы написали цену на этикетке, затем изменили её в блокноте. Что стало с этикеткой?",
+      "tg": "Аввал нархро дар тамға навиштед, баъд онро дар дафтар дигар кардед. Дар тамға чӣ тағйир ёфт?"
+    },
+    "concept": {
+      "en": "PHP runs these lines in order. A variable stores a value. Assignment (=) updates it. Here echo prints text. A semicolon ends each statement.",
+      "ru": "PHP читает строки по порядку. Переменная хранит значение. Присваивание (=) меняет его. Только echo здесь выводит текст. Точка с запятой завершает инструкцию.",
+      "tg": "PHP ин сатрҳоро бо навбат мехонад. Тағйирёбанда қиматро нигоҳ медорад. Аломати = қиматро иваз мекунад. Дар ин ҷо танҳо echo матнро мебарорад. Нуқтавергул ҳар дастурро анҷом медиҳад."
+    },
+    "steps": [
+      {
+        "line": "<?php",
+        "memory": "",
+        "output": "",
+        "note": {
+          "en": "<?php starts the script. Run php main.php in a terminal (CLI) to see its output there. On the web, PHP runs on the server and the browser receives the output.",
+          "ru": "<?php открывает код. Команда php main.php в терминале (CLI) выведет результат там же. На сайте PHP выполняется на сервере, а браузер получает результат.",
+          "tg": "<?php оғози код аст. Фармони php main.php дар терминал (CLI) натиҷаро ҳамон ҷо нишон медиҳад. Дар сомона PHP дар сервер иҷро мешавад ва браузер натиҷаро мегирад."
+        }
+      },
+      {
+        "line": "$price = 8;",
+        "memory": "$price = 8",
+        "output": "",
+        "note": {
+          "en": "Store the number 8 under the name $price.",
+          "ru": "Записываем число 8 в $price.",
+          "tg": "Адади 8-ро дар $price нигоҳ медорем."
+        }
+      },
+      {
+        "line": "echo \"Tea: $price\";",
+        "memory": "$price = 8",
+        "output": "Tea: 8",
+        "note": {
+          "en": "Double quotes insert the current value, 8, into the text.",
+          "ru": "В двойных кавычках PHP подставляет текущее значение 8.",
+          "tg": "Дар нохунакҳои дугона PHP қимати ҷории 8-ро ба матн мегузорад."
+        }
+      },
+      {
+        "line": "$price = 9;",
+        "memory": "$price = 9",
+        "output": "Tea: 8",
+        "note": {
+          "en": "The new value is 9. The printed label still says 8.",
+          "ru": "Теперь в памяти 9. На уже напечатанной этикетке осталось 8.",
+          "tg": "Ҳоло дар хотира 9 аст. Дар тамғаи чопшуда 8 боқӣ мемонад."
+        }
+      }
+    ],
+    "summary": {
+      "en": "Each echo uses the values available at that line. Later assignments cannot edit earlier output.",
+      "ru": "Каждый echo использует значения на этой строке. Позднее присваивание не меняет уже выведенный текст.",
+      "tg": "Ҳар echo қиматҳои ҳамон сатрро истифода мебарад. Иваз кардани қимат натиҷаи пешинаро дигар намекунад."
+    },
+    "references": [
+      "intro",
+      "features.commandline.usage",
+      "language.basic-syntax.instruction-separation",
+      "function.echo",
+      "language.variables.basics",
+      "language.types.string"
+    ],
+    "exercises": [
+      {
+        "id": "label",
+        "version": 1,
+        "kind": "choice",
+        "code": "<?php\n$item = \"Tea\";\necho $item;\n$item = \"Milk\";",
+        "answer": "Tea",
+        "prompt": {
+          "en": "Which label gets printed?",
+          "ru": "Какая надпись появится?",
+          "tg": "Кадом навишта мебарояд?"
+        },
+        "hints": [
+          {
+            "en": "Find the only echo.",
+            "ru": "Найдите единственный echo.",
+            "tg": "Ягона echo-ро ёбед."
+          },
+          {
+            "en": "Read the value just before echo.",
+            "ru": "Посмотрите на значение перед echo.",
+            "tg": "Қиматро пеш аз echo хонед."
+          }
+        ],
+        "why": {
+          "en": "echo prints Tea. Changing $item later has no effect on the output.",
+          "ru": "echo выводит Tea. Позднее изменение $item уже не влияет на вывод.",
+          "tg": "echo калимаи Tea-ро мебарорад. Тағйири баъдии $item ба натиҷа таъсир надорад."
+        },
+        "choices": [
+          {
+            "value": "Milk",
+            "feedback": {
+              "en": "Milk is assigned after the print statement.",
+              "ru": "Milk присваивается уже после вывода.",
+              "tg": "Milk баъд аз чоп дода мешавад."
+            }
+          },
+          {
+            "value": "Tea"
+          },
+          {
+            "value": "TeaMilk",
+            "feedback": {
+              "en": "A second assignment does not print anything.",
+              "ru": "Второе присваивание ничего не выводит.",
+              "tg": "Қимати дуюм бе echo чоп намешавад."
+            }
+          }
+        ]
+      },
+      {
+        "id": "literal",
+        "version": 1,
+        "kind": "predict",
+        "code": "<?php\n$seat = 4;\necho 'B$seat';",
+        "answer": "B$seat",
+        "prompt": {
+          "en": "Single quotes keep variable names literal. What appears?",
+          "ru": "В одинарных кавычках имя переменной остаётся текстом. Что появится?",
+          "tg": "Дар нохунакҳои якка номи тағйирёбанда ҳамчун матн мемонад. Чӣ мебарояд?"
+        },
+        "hints": [
+          {
+            "en": "Check the quote marks.",
+            "ru": "Проверьте тип кавычек.",
+            "tg": "Ба навъи нохунакҳо нигаред."
+          },
+          {
+            "en": "Keep the dollar sign. Omit the quotes.",
+            "ru": "Оставьте знак доллара, уберите кавычки.",
+            "tg": "Аломати долларро монед ва нохунакҳоро нагиред."
+          }
+        ],
+        "why": {
+          "en": "Single quotes preserve $seat as text. Double quotes would give B4.",
+          "ru": "Одинарные кавычки сохраняют текст $seat. В двойных получилось бы B4.",
+          "tg": "Нохунакҳои якка $seat-ро ҳамчун матн нигоҳ медоранд. Бо нохунакҳои дугона B4 мебаромад."
+        }
+      },
+      {
+        "id": "ticket",
+        "version": 1,
+        "kind": "transfer",
+        "code": "<?php\n$gate = 2;\necho \"A$gate\";\n$gate = 7;\necho \"-$gate\";",
+        "answer": "A2-7",
+        "prompt": {
+          "en": "A ticket printer receives two writes. Type the full ticket code.",
+          "ru": "Принтер получил две команды вывода. Введите весь код билета.",
+          "tg": "Чопгар ду фармони чоп гирифт. Рамзи пурраи чиптаро нависед."
+        },
+        "hints": [
+          {
+            "en": "Write down each echo separately.",
+            "ru": "Запишите результат каждого echo отдельно.",
+            "tg": "Натиҷаи ҳар echo-ро ҷудо нависед."
+          },
+          {
+            "en": "Join both parts without adding spaces or a newline.",
+            "ru": "Соедините обе части без пробела и переноса строки.",
+            "tg": "Ҳар ду қисмро бе фосила ва сатри нав пайваст кунед."
+          }
+        ],
+        "why": {
+          "en": "The first write uses 2. The next appends a hyphen and 7. echo adds no spaces.",
+          "ru": "Сначала выводится A2, затем дефис и 7. echo не добавляет пробелы.",
+          "tg": "Аввал A2, баъд дефис ва 7 мебарояд. echo фосила илова намекунад."
+        }
+      }
+    ]
+  },
+  {
+    "id": "php.totals",
+    "version": 1,
+    "minutes": 6,
+    "requires": [
+      "php.output"
+    ],
+    "title": {
+      "en": "Build a running total",
+      "ru": "Считаем сумму",
+      "tg": "Ҳисоби маблағ"
+    },
+    "goal": {
+      "en": "Trace an update and distinguish addition from joining text.",
+      "ru": "Проследите изменение суммы и отличите сложение от соединения строк.",
+      "tg": "Тағйири маблағро пайгирӣ кунед ва ҷамъро аз пайвасти матн фарқ кунед."
+    },
+    "recall": {
+      "en": "Does assigning a new value print it? Which statement would you use?",
+      "ru": "Появится ли новое значение на экране при присваивании? Как его вывести?",
+      "tg": "Оё қимати нав ҳангоми таъйин дар экран пайдо мешавад? Онро чӣ гуна мебароред?"
+    },
+    "concept": {
+      "en": "PHP evaluates the right side of = first. Use + to add numbers and . to join text. The shortcut += adds to the stored number and saves the result.",
+      "ru": "PHP сначала вычисляет правую часть выражения с =. Знак + складывает числа, точка соединяет строки. Оператор += прибавляет число и сохраняет результат.",
+      "tg": "PHP аввал тарафи рости =-ро ҳисоб мекунад. Аломати + ададҳоро ҷамъ мекунад ва нуқта матнҳоро мепайвандад. Амали += ададро ҷамъ карда, натиҷаро нигоҳ медорад."
+    },
+    "steps": [
+      {
+        "line": "<?php",
+        "memory": "",
+        "output": "",
+        "note": {
+          "en": "A new script starts with no previous total.",
+          "ru": "У нового скрипта пока нет суммы.",
+          "tg": "Скрипти нав ҳоло маблағи ҷамъшуда надорад."
+        }
+      },
+      {
+        "line": "$sum = 3 * 4;",
+        "memory": "$sum = 12",
+        "output": "",
+        "note": {
+          "en": "Three notebooks at 4 each cost 12.",
+          "ru": "Три тетради по 4 стоят 12.",
+          "tg": "Се дафтари 4-сомонӣ 12 сомонӣ мешаванд."
+        }
+      },
+      {
+        "line": "$sum += 2;",
+        "memory": "$sum = 14",
+        "output": "",
+        "note": {
+          "en": "Add delivery. This is equivalent here to $sum = $sum + 2.",
+          "ru": "Добавляем доставку. Здесь это равносильно $sum = $sum + 2.",
+          "tg": "Ҳаққи расонданро илова мекунем. Ин ба $sum = $sum + 2 баробар аст."
+        }
+      },
+      {
+        "line": "echo \"Total: \" . $sum;",
+        "memory": "$sum = 14",
+        "output": "Total: 14",
+        "note": {
+          "en": "The dot joins the label and the decimal digits. The space is inside the quotes.",
+          "ru": "Точка соединяет подпись и цифры. Пробел находится внутри кавычек.",
+          "tg": "Нуқта навишта ва рақамҳоро мепайвандад. Фосила дар дохили нохунак аст."
+        }
+      }
+    ],
+    "summary": {
+      "en": "Compute with numbers first. Format the result with a dot or double quotes. Use parentheses to make the order explicit.",
+      "ru": "Сначала посчитайте числа. Соедините ответ с текстом точкой или двойными кавычками. Порядок действий уточняйте скобками.",
+      "tg": "Аввал ададҳоро ҳисоб кунед. Барои пайвастани натиҷа ба матн нуқта ё нохунакҳои дугонаро истифода баред. Тартиби амалҳоро бо қавс равшан кунед."
+    },
+    "references": [
+      "language.operators.assignment",
+      "language.operators.arithmetic",
+      "language.operators.string"
+    ],
+    "exercises": [
+      {
+        "id": "join",
+        "version": 1,
+        "kind": "choice",
+        "code": "<?php\n$a = 3;\n$b = 2;\necho $a . $b;",
+        "answer": "32",
+        "prompt": {
+          "en": "What does the dot do here? Choose the exact output.",
+          "ru": "Что делает точка? Выберите точный вывод.",
+          "tg": "Дар ин ҷо нуқта чӣ мекунад? Натиҷаи дақиқро интихоб кунед."
+        },
+        "hints": [
+          {
+            "en": "Read the operator between the variables.",
+            "ru": "Посмотрите на знак между переменными.",
+            "tg": "Аломати байни тағйирёбандаҳоро бинед."
+          },
+          {
+            "en": "Write the two digits side by side.",
+            "ru": "Запишите две цифры рядом.",
+            "tg": "Ду рақамро паҳлуи ҳам нависед."
+          }
+        ],
+        "why": {
+          "en": "The dot joins 3 and 2 as text. Only + would produce 5.",
+          "ru": "Точка соединяет 3 и 2 как текст. Сумму 5 дал бы знак +.",
+          "tg": "Нуқта 3 ва 2-ро ҳамчун матн мепайвандад. Бо + натиҷа 5 мешуд."
+        },
+        "choices": [
+          {
+            "value": "5",
+            "feedback": {
+              "en": "That is the sum. Look for + before adding.",
+              "ru": "Это сумма. Перед сложением найдите знак +.",
+              "tg": "Ин ҳосили ҷамъ аст. Барои ҷамъ аломати + лозим аст."
+            }
+          },
+          {
+            "value": "3.2",
+            "feedback": {
+              "en": "The dot is an operator here, outside both numbers.",
+              "ru": "Здесь точка стоит между переменными и служит оператором.",
+              "tg": "Нуқта дар ин ҷо байни ду тағйирёбанда амалро нишон медиҳад."
+            }
+          },
+          {
+            "value": "32"
+          }
+        ]
+      },
+      {
+        "id": "copy",
+        "version": 1,
+        "kind": "predict",
+        "code": "<?php\n$n = 5;\n$old = $n;\n$n += 3;\necho $old;",
+        "answer": "5",
+        "prompt": {
+          "en": "Which number was saved in $old?",
+          "ru": "Какое число сохранилось в $old?",
+          "tg": "Дар $old кадом адад нигоҳ дошта шуд?"
+        },
+        "hints": [
+          {
+            "en": "Track two separate variables.",
+            "ru": "Следите за двумя разными переменными.",
+            "tg": "Ду тағйирёбандаро ҷудо пайгирӣ кунед."
+          },
+          {
+            "en": "Only $n changes on line 4.",
+            "ru": "На строке 4 меняется только $n.",
+            "tg": "Дар сатри 4 танҳо $n дигар мешавад."
+          }
+        ],
+        "why": {
+          "en": "The integer was copied. Updating $n to 8 leaves $old unchanged.",
+          "ru": "Целое число скопировано. Когда $n становится 8, значение $old не меняется.",
+          "tg": "Адади бутун нусха шуд. Вақте $n ба 8 мерасад, $old тағйир намеёбад."
+        }
+      },
+      {
+        "id": "cart",
+        "version": 1,
+        "kind": "transfer",
+        "code": "<?php\n$qty = 3;\n$bill = $qty * 5;\n$bill -= 2;\necho \"Pay \" . $bill;",
+        "answer": "Pay 13",
+        "prompt": {
+          "en": "A shop applies a discount once per order. Type the receipt line.",
+          "ru": "Магазин даёт скидку один раз на заказ. Введите строку чека.",
+          "tg": "Мағоза барои ҳар фармоиш як бор тахфиф медиҳад. Сатри расидро нависед."
+        },
+        "hints": [
+          {
+            "en": "Find the subtotal before the discount.",
+            "ru": "Сначала найдите сумму до скидки.",
+            "tg": "Аввал маблағи пеш аз тахфифро ёбед."
+          },
+          {
+            "en": "Subtract 2 once. Preserve the space after Pay.",
+            "ru": "Вычтите 2 один раз. Оставьте пробел после Pay.",
+            "tg": "2-ро як бор тарҳ кунед. Фосилаи баъди Pay-ро нигоҳ доред."
+          }
+        ],
+        "why": {
+          "en": "Three items cost 15. Subtracting 2 gives 13. The label already includes a space.",
+          "ru": "Три товара стоят 15. После скидки остаётся 13. В подписи уже есть пробел.",
+          "tg": "Се мол 15 сомонӣ мешаванд. Баъд аз тахфиф 13 мемонад. Навишта аллакай фосила дорад."
+        }
+      }
+    ]
+  },
+  {
+    "id": "php.types",
+    "version": 1,
+    "minutes": 8,
+    "requires": [
+      "php.totals"
+    ],
+    "title": {
+      "en": "Numbers or text?",
+      "ru": "Число или строка?",
+      "tg": "Адад ё сатр?"
+    },
+    "goal": {
+      "en": "Keep leading zeros in a label while using its value in a calculation.",
+      "ru": "Сохраните нули в начале кода и используйте его числовое значение в расчёте.",
+      "tg": "Сифрҳои аввали рамзро нигоҳ доред ва қимати ададии онро дар ҳисоб истифода баред."
+    },
+    "recall": {
+      "en": "If a locker is marked 007, should its key say 7 or 007?",
+      "ru": "На шкафчике написано 007. Что лучше написать на ключе — 7 или 007?",
+      "tg": "Дар ҷевон 007 навишта шудааст. Дар калид 7 нависем ё 007?"
+    },
+    "concept": {
+      "en": "Quotes make a string. A whole number like 7 is an integer. Here (int) converts a numeric string to an integer and leaves the original string intact. A dot joins text.",
+      "ru": "В кавычках записывают строку. Число 7 — целое. Здесь (int) получает целое число из числовой строки. Исходная строка сохраняется. Точка соединяет строки.",
+      "tg": "Дар нохунак сатр навишта мешавад. 7 адади бутун аст. Дар ин ҷо (int) аз сатри ададӣ адади бутун месозад. Сатри аслӣ нигоҳ дошта мешавад. Нуқта сатрҳоро мепайвандад."
+    },
+    "summary": {
+      "en": "Keep the original string for display. Use a separate number for calculations.",
+      "ru": "Для показа оставьте исходную строку. Для вычислений используйте отдельное число.",
+      "tg": "Барои намоиш сатри аслиро нигоҳ доред. Барои ҳисоб адади алоҳида гиред."
+    },
+    "references": [
+      "language.types.integer",
+      "language.types.string",
+      "language.operators.string"
+    ],
+    "steps": [
+      {
+        "line": "<?php",
+        "memory": "",
+        "output": "",
+        "note": {
+          "en": "Start with an empty output.",
+          "ru": "Вывод пока пуст.",
+          "tg": "Ҳоло натиҷа холист."
+        }
+      },
+      {
+        "line": "$tag = \"007\";",
+        "memory": "$tag = \"007\"",
+        "output": "",
+        "note": {
+          "en": "All three characters belong to the label.",
+          "ru": "Все три символа входят в код.",
+          "tg": "Ҳар се аломат қисми рамзанд."
+        }
+      },
+      {
+        "line": "$next = (int) $tag + 1;",
+        "memory": "$tag = \"007\", $next = 8",
+        "output": "",
+        "note": {
+          "en": "The cast gives 7. Adding 1 gives 8.",
+          "ru": "После приведения получается 7. Прибавляем 1 и получаем 8.",
+          "tg": "Табдил 7 медиҳад. Якро ҷамъ карда, 8 мегирем."
+        }
+      },
+      {
+        "line": "echo $tag . \":\" . $next;",
+        "memory": "$tag = \"007\", $next = 8",
+        "output": "007:8",
+        "note": {
+          "en": "The tag keeps both zeros. The colon separates the values.",
+          "ru": "В коде остались два нуля. Двоеточие разделяет значения.",
+          "tg": "Дар рамз ду сифр монд. Ду нуқта қиматҳоро ҷудо мекунад."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "id": "php.types.choice",
+        "version": 1,
+        "kind": "choice",
+        "code": "<?php\n$id = \"04\";\necho $id . 2;",
+        "answer": "042",
+        "prompt": {
+          "en": "Choose the label printed by this code.",
+          "ru": "Какую метку выведет код?",
+          "tg": "Рамз кадом навиштаро мебарорад?"
+        },
+        "hints": [
+          {
+            "en": "Look between $id and 2.",
+            "ru": "Посмотрите на знак между $id и 2.",
+            "tg": "Ба аломати байни $id ва 2 нигаред."
+          },
+          {
+            "en": "Keep the zero and append one digit.",
+            "ru": "Оставьте ноль и допишите одну цифру.",
+            "tg": "Сифрро нигоҳ доред ва як рақам илова кунед."
+          }
+        ],
+        "why": {
+          "en": "The dot appends 2 to the two characters in 04.",
+          "ru": "Точка приписывает 2 к двум символам строки 04.",
+          "tg": "Нуқта 2-ро ба охири сатри 04 илова мекунад."
+        },
+        "choices": [
+          {
+            "value": "042"
+          },
+          {
+            "value": "6",
+            "feedback": {
+              "en": "Addition would give 6. Find the dot.",
+              "ru": "При сложении вышло бы 6. Найдите точку.",
+              "tg": "Ҷамъ 6 мешуд. Нуқтаро ёбед."
+            }
+          },
+          {
+            "value": "42",
+            "feedback": {
+              "en": "There is no integer cast here.",
+              "ru": "Здесь нет приведения к целому.",
+              "tg": "Ин ҷо табдил ба адади бутун нест."
+            }
+          }
+        ]
+      },
+      {
+        "id": "php.types.predict",
+        "version": 1,
+        "kind": "predict",
+        "code": "<?php\n$n = \"09\";\n$v = (int) $n;\necho $v + 3;",
+        "answer": "12",
+        "prompt": {
+          "en": "What does the addition print?",
+          "ru": "Что выведет сложение?",
+          "tg": "Ҷамъ чӣ мебарорад?"
+        },
+        "hints": [
+          {
+            "en": "Convert before adding.",
+            "ru": "Сначала выполните преобразование.",
+            "tg": "Аввал табдил диҳед."
+          },
+          {
+            "en": "Use the integer 9.",
+            "ru": "Используйте целое число 9.",
+            "tg": "Адади бутуни 9-ро гиред."
+          }
+        ],
+        "why": {
+          "en": "The cast gives 9, so 9 + 3 produces 12.",
+          "ru": "Приведение даёт 9, а 9 + 3 даёт 12.",
+          "tg": "Табдил 9 медиҳад ва 9 + 3 баробари 12 аст."
+        }
+      },
+      {
+        "id": "php.types.transfer",
+        "version": 1,
+        "kind": "transfer",
+        "code": "<?php\n$bin = \"015\";\n$left = (int) $bin - 4;\necho \"$bin/$left\";",
+        "answer": "015/11",
+        "prompt": {
+          "en": "A counter started at 015. Four items were used. Enter the original reading and the remaining count.",
+          "ru": "Счётчик показывал 015. Израсходовали четыре единицы. Введите начальное показание и остаток.",
+          "tg": "Ҳисобкунак 015 нишон медод. Чор дона сарф шуд. Нишондоди аввал ва бақияро нависед."
+        },
+        "hints": [
+          {
+            "en": "Track the label separately.",
+            "ru": "Следите за кодом отдельно.",
+            "tg": "Рамзро алоҳида пайгирӣ кунед."
+          },
+          {
+            "en": "Only $left uses subtraction.",
+            "ru": "Вычитание меняет только $left.",
+            "tg": "Тарҳ танҳо ба $left таъсир мекунад."
+          }
+        ],
+        "why": {
+          "en": "The string stays 015. The count is 15 minus 4.",
+          "ru": "Строка остаётся 015. Количество равно 15 минус 4.",
+          "tg": "Сатр 015 мемонад. Миқдор 15 минуси 4 аст."
+        }
+      },
+      {
+        "id": "php.types.receipt",
+        "version": 1,
+        "kind": "order",
+        "code": "<?php\n$qty = \"03\";\n$sum = (int) $qty * 4;\n$sum += 2;\necho \"$qty / $sum\";",
+        "answer": "03 / 14",
+        "order": [
+          3,
+          1,
+          4,
+          2
+        ],
+        "prompt": {
+          "en": "Three books cost 4 each. Delivery costs 2 per order. Select the lines in order to print 03 / 14 on the receipt.",
+          "ru": "Три книги стоят по 4, доставка всего заказа стоит 2. Выберите строки по порядку, чтобы напечатать на чеке 03 / 14.",
+          "tg": "Се китоб ҳар кадом 4 сомонӣ аст. Расондани фармоиш 2 сомонӣ аст. Сатрҳоро бо тартиб интихоб кунед, то дар расид 03 / 14 чоп шавад."
+        },
+        "hints": [
+          {
+            "en": "Give each variable a value before reading it.",
+            "ru": "Задайте значение каждой переменной до её использования.",
+            "tg": "Пеш аз истифода ба ҳар тағйирёбанда қимат диҳед."
+          },
+          {
+            "en": "Add delivery after multiplying the price by the quantity.",
+            "ru": "Сначала умножьте цену на количество, затем прибавьте доставку.",
+            "tg": "Аввал нархро ба миқдор зарб кунед, баъд ҳаққи расонданро ҷамъ кунед."
+          }
+        ],
+        "why": {
+          "en": "Store 03 as text. Use its integer value to get 3 × 4 = 12, add 2 once, then print both values.",
+          "ru": "Сохраните 03 как строку. Для расчёта возьмите число 3. Получится 3 × 4 = 12. Прибавьте 2 один раз и выведите оба значения.",
+          "tg": "03-ро ҳамчун сатр нигоҳ доред. Барои ҳисоб адади 3-ро гиред. 3 × 4 = 12 мешавад. Як бор 2-ро ҷамъ кунед ва ҳар ду қиматро чоп кунед."
+        }
+      }
+    ]
+  }
+]

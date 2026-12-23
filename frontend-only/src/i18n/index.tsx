@@ -5,7 +5,7 @@ import { LANGUAGE_OPTIONS, type Language } from './types';
 
 type I18nContextValue = {
   lang: Language;
-  setLang: (lang: Language) => void;
+  setLang: (lang: Language) => Promise<void>;
   t: (key: string, vars?: Record<string, string | number | undefined | null>) => string;
 };
 
@@ -15,12 +15,13 @@ export const I18nProvider = ({ children }: { children: React.ReactNode }) => {
   const [lang, setLangState] = useState<Language>(getCurrentLanguage());
 
   useEffect(() => {
-    loadStoredLanguage().then(setLangState);
+    loadStoredLanguage().then(setLangState).catch(()=>console.warn('Language preference unavailable'));
   }, []);
 
-  const setLang = useCallback((next: Language) => {
+  const setLang = useCallback(async (next: Language) => {
+    await storeLanguage(next);
     setLangState(next);
-    void storeLanguage(next);
+
   }, []);
 
   const t = useCallback(

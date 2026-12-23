@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sqlalchemy.orm import Session
 
 from .. import models, schemas
@@ -9,8 +9,8 @@ from ..security import create_access_token, get_password_hash, verify_password
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
-def _issue_token(user: models.User) -> schemas.TokenResponse:
-    token = create_access_token(subject=user.id, email=user.email)
+def _issue_token(db: Session, user: models.User) -> schemas.TokenResponse:
+    token = create_access_token(db, subject=user.id, email=user.email)
     return schemas.TokenResponse(token=token, user=schemas.UserPublic.model_validate(user))
 
 
@@ -26,19 +26,17 @@ def register(payload: schemas.UserCreate, db: Session = Depends(get_db)):
         hashed_password=get_password_hash(payload.password),
     )
     db.add(user)
-    db.commit()
-    db.refresh(user)
-
-    return _issue_token(user)
+    db.flush()
+    return _issue_token(db, user)
 
 
 @router.post("/login-mobile", response_model=schemas.TokenResponse)
 def login_mobile(payload: schemas.UserLogin, db: Session = Depends(get_db)):
     user = db.query(models.User).filter(models.User.email == payload.email).first()
-    if not user or not verify_password(payload.password, user.hashed_password):
+    if not user or not user.is_active or not verify_password(payload.password, user.hashed_password):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
 
-    return _issue_token(user)
+    return _issue_token(db, user)
 
 
 @router.post("/login", response_model=schemas.TokenResponse)
@@ -51,7 +49,9 @@ def me(current_user: models.User = Depends(get_current_user)):
     return schemas.UserPublic.model_validate(current_user)
 
 
-@router.post("/logout")
-def logout(response: Response):
+@router.post("/logout", dependencies=[Depends(get_current_user)])
+def logout(request: Request, response: Response, db: Session = Depends(get_db)):
+    db.query(models.LoginSession).filter_by(session_id=request.state.session_id).delete()
+    db.commit()
     response.delete_cookie("lingora_token")
     return {"detail": "Logged out"}

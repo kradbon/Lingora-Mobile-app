@@ -1,0 +1,189 @@
+{
+  "id": "php.types",
+  "version": 1,
+  "minutes": 6,
+  "requires": [
+    "php.totals"
+  ],
+  "title": {
+    "en": "Numbers or text?",
+    "ru": "Число или строка?",
+    "tg": "Адад ё сатр?"
+  },
+  "goal": {
+    "en": "Keep a code’s leading zeros when you also need its number.",
+    "ru": "Сохраните нули в начале кода, даже если нужно посчитать его числовое значение.",
+    "tg": "Сифрҳои аввали рамзро ҳангоми ҳисоб нигоҳ доред."
+  },
+  "recall": {
+    "en": "If a locker is marked 007, should its key say 7 or 007?",
+    "ru": "На шкафчике написано 007. Что лучше написать на ключе — 7 или 007?",
+    "tg": "Дар ҷевон 007 навишта шудааст. Дар калид 7 нависем ё 007?"
+  },
+  "concept": {
+    "en": "Quotes make a string. A whole number like 7 is an integer. Here (int) converts a numeric string to an integer and leaves the original string intact. A dot joins text.",
+    "ru": "В кавычках записывают строку. Число 7 — целое. Здесь (int) получает целое число из числовой строки. Исходная строка сохраняется. Точка соединяет строки.",
+    "tg": "Дар нохунак сатр навишта мешавад. 7 адади бутун аст. Дар ин ҷо (int) аз сатри ададӣ адади бутун месозад. Сатри аслӣ нигоҳ дошта мешавад. Нуқта сатрҳоро мепайвандад."
+  },
+  "summary": {
+    "en": "Keep the original string for display. Use a separate number for calculations.",
+    "ru": "Для показа оставьте исходную строку. Для вычислений используйте отдельное число.",
+    "tg": "Барои намоиш сатри аслиро нигоҳ доред. Барои ҳисоб адади алоҳида гиред."
+  },
+  "references": [
+    "https://www.php.net/manual/en/language.types.type-juggling.php",
+    "https://www.php.net/manual/en/language.operators.string.php"
+  ],
+  "steps": [
+    {
+      "line": "<?php",
+      "memory": "",
+      "output": "",
+      "note": {
+        "en": "Start with an empty output.",
+        "ru": "Вывод пока пуст.",
+        "tg": "Ҳоло натиҷа холист."
+      }
+    },
+    {
+      "line": "$tag = \"007\";",
+      "memory": "$tag = \"007\"",
+      "output": "",
+      "note": {
+        "en": "All three characters belong to the label.",
+        "ru": "Все три символа входят в код.",
+        "tg": "Ҳар се аломат қисми рамзанд."
+      }
+    },
+    {
+      "line": "$next = (int) $tag + 1;",
+      "memory": "$tag = \"007\", $next = 8",
+      "output": "",
+      "note": {
+        "en": "The cast gives 7. Adding 1 gives 8.",
+        "ru": "После приведения получается 7. Прибавляем 1 и получаем 8.",
+        "tg": "Табдил 7 медиҳад. Якро ҷамъ карда, 8 мегирем."
+      }
+    },
+    {
+      "line": "echo $tag . \":\" . $next;",
+      "memory": "$tag = \"007\", $next = 8",
+      "output": "007:8",
+      "note": {
+        "en": "The tag keeps both zeros. The colon separates the values.",
+        "ru": "В коде остались два нуля. Двоеточие разделяет значения.",
+        "tg": "Дар рамз ду сифр монд. Ду нуқта қиматҳоро ҷудо мекунад."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "php.types.choice",
+      "version": 1,
+      "kind": "choice",
+      "code": "<?php\n$id = \"04\";\necho $id . 2;",
+      "answer": "042",
+      "prompt": {
+        "en": "Choose the label printed by this code.",
+        "ru": "Какую метку выведет код?",
+        "tg": "Рамз кадом навиштаро мебарорад?"
+      },
+      "hints": [
+        {
+          "en": "Look between $id and 2.",
+          "ru": "Посмотрите на знак между $id и 2.",
+          "tg": "Ба аломати байни $id ва 2 нигаред."
+        },
+        {
+          "en": "Keep the zero and append one digit.",
+          "ru": "Оставьте ноль и допишите одну цифру.",
+          "tg": "Сифрро нигоҳ доред ва як рақам илова кунед."
+        }
+      ],
+      "why": {
+        "en": "The dot appends 2 to the two characters in 04.",
+        "ru": "Точка приписывает 2 к двум символам строки 04.",
+        "tg": "Нуқта 2-ро ба охири сатри 04 илова мекунад."
+      },
+      "choices": [
+        {
+          "value": "6",
+          "feedback": {
+            "en": "Addition would give 6. Find the dot.",
+            "ru": "При сложении вышло бы 6. Найдите точку.",
+            "tg": "Ҷамъ 6 мешуд. Нуқтаро ёбед."
+          }
+        },
+        {
+          "value": "042"
+        },
+        {
+          "value": "42",
+          "feedback": {
+            "en": "There is no integer cast here.",
+            "ru": "Здесь нет приведения к целому.",
+            "tg": "Ин ҷо табдил ба адади бутун нест."
+          }
+        }
+      ]
+    },
+    {
+      "id": "php.types.predict",
+      "version": 1,
+      "kind": "predict",
+      "code": "<?php\n$n = \"09\";\n$v = (int) $n;\necho $v + 3;",
+      "answer": "12",
+      "prompt": {
+        "en": "What does the addition print?",
+        "ru": "Что выведет сложение?",
+        "tg": "Ҷамъ чӣ мебарорад?"
+      },
+      "hints": [
+        {
+          "en": "Convert before adding.",
+          "ru": "Сначала выполните преобразование.",
+          "tg": "Аввал табдил диҳед."
+        },
+        {
+          "en": "Use the integer 9.",
+          "ru": "Используйте целое число 9.",
+          "tg": "Адади бутуни 9-ро гиред."
+        }
+      ],
+      "why": {
+        "en": "The cast gives 9, so 9 + 3 produces 12.",
+        "ru": "Приведение даёт 9, а 9 + 3 даёт 12.",
+        "tg": "Табдил 9 медиҳад ва 9 + 3 баробари 12 аст."
+      }
+    },
+    {
+      "id": "php.types.transfer",
+      "version": 1,
+      "kind": "transfer",
+      "code": "<?php\n$bin = \"015\";\n$left = (int) $bin - 4;\necho \"$bin/$left\";",
+      "answer": "015/11",
+      "prompt": {
+        "en": "Print the warehouse label and the remaining count.",
+        "ru": "Запишите код ячейки и оставшееся количество.",
+        "tg": "Рамзи қуттӣ ва миқдори боқимондаро нависед."
+      },
+      "hints": [
+        {
+          "en": "Track the label separately.",
+          "ru": "Следите за кодом отдельно.",
+          "tg": "Рамзро алоҳида пайгирӣ кунед."
+        },
+        {
+          "en": "Only $left uses subtraction.",
+          "ru": "Вычитание меняет только $left.",
+          "tg": "Тарҳ танҳо ба $left таъсир мекунад."
+        }
+      ],
+      "why": {
+        "en": "The string stays 015. The count is 15 minus 4.",
+        "ru": "Строка остаётся 015. Количество равно 15 минус 4.",
+        "tg": "Сатр 015 мемонад. Миқдор 15 минуси 4 аст."
+      }
+    }
+  ]
+}

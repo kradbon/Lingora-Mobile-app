@@ -1,25 +1,20 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-  Animated,
-} from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { randomUUID } from 'expo-crypto';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import PrimaryButton from '../components/PrimaryButton';
+import { Button, P, Panel, Heading, s, useColors } from '../academy/ui';
+import { useWords } from '../academy/labels';
 import Icon from '../components/Icon';
-import { colors } from '../theme';
-import { API_BASE, OFFLINE_MODE } from '../config';
+import { groupKeys, useWebFocus } from '../components/keyboard';
+import { icons } from '../theme';
+import { OFFLINE_MODE } from '../config';
 import { getLesson, getUnit, submitAnswer, type LessonDetail, type UnitDetail } from '../api/study';
 import { getLessonById, getQuizIdsByLessonId, getQuizMetaById, getQuizOrder } from '../data/lessons';
 import { getUnitById } from '../data/units';
 import { useI18n } from '../i18n';
 import { getHearts, setHearts, getGems, setGems } from '../player';
 
-type Step = 'quiz' | 'done' | 'out';
+type Step = 'quiz' | 'done';
 type ReturnMode = 'Lesson' | 'Path' | 'Back';
 
 export default function UnitScreen({ route, navigation }: any) {
@@ -36,16 +31,13 @@ export default function UnitScreen({ route, navigation }: any) {
   const [choice, setChoice] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false);
+  const retry = useRef<{ unit: string; choice: number; id: string } | null>(null);
   const [heartsLeft, setHeartsLeft] = useState(5);
 
-  const shakeAnimation = useMemo(() => new Animated.Value(0), []);
-  const pulseAnimation = useMemo(() => new Animated.Value(1), []);
-
-  const hint = useMemo(() => {
-    if (!API_BASE.includes('10.0.2.2')) return '';
-    return t('errors.realDeviceHint');
-  }, [t]);
-
+  const c = useColors(),
+    w = useWords();
+  const [generation, reload] = useState(0);
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
@@ -56,8 +48,13 @@ export default function UnitScreen({ route, navigation }: any) {
       setChoice(null);
       setFeedback(null);
       setBusy(false);
-      const hearts = await getHearts();
+      const hearts = await getHearts().catch(() => null);
       if (cancelled) return;
+      if (hearts === null) {
+        setError(w('readError'));
+        setLoading(false);
+        return;
+      }
       setHeartsLeft(hearts);
       try {
         if (!unitId) throw new Error('missing_unit_id');
@@ -89,15 +86,8 @@ export default function UnitScreen({ route, navigation }: any) {
               : null,
           );
         } else {
-          const detail = e?.response?.data?.detail;
           if (cancelled) return;
-          const message =
-            typeof detail === 'string'
-              ? detail
-              : e?.message === 'missing_unit_id'
-                ? t('errors.missingUnitId')
-                : e?.message || t('errors.loadUnitFailed');
-          setError(message);
+          setError(t('errors.loadUnitFailed'));
           setUnit(null);
           setLesson(null);
         }
@@ -109,71 +99,43 @@ export default function UnitScreen({ route, navigation }: any) {
     return () => {
       cancelled = true;
     };
-  }, [unitId, t, lang]);
+  }, [unitId, t, lang, generation]);
 
   const resetQuiz = () => {
     setChoice(null);
     setFeedback(null);
   };
 
-  const triggerShake = () => {
-    shakeAnimation.setValue(0);
-    Animated.timing(shakeAnimation, {
-      toValue: 4,
-      duration: 500,
-      useNativeDriver: true,
-    }).start();
-  };
-
-  const triggerPulse = () => {
-    pulseAnimation.setValue(1);
-    Animated.sequence([
-      Animated.timing(pulseAnimation, {
-        toValue: 1.2,
-        duration: 200,
-        useNativeDriver: true,
-      }),
-      Animated.timing(pulseAnimation, {
-        toValue: 1,
-        duration: 200,
-        useNativeDriver: true,
-      }),
-    ]).start();
-  };
-
   const check = async () => {
-    if (!unit || choice === null) return;
+    if (!unit || choice === null || sending.current || feedback !== null) return;
+    sending.current = true;
     setBusy(true);
+    setError(null);
     setFeedback(null);
     try {
-      const res = await submitAnswer(unit.id, choice, { offline: offlineMode });
+      if (retry.current?.unit !== unit.id || retry.current.choice !== choice) {
+        retry.current = { unit: unit.id, choice, id: randomUUID() };
+      }
+      const res = await submitAnswer(unit.id, choice, { offline: offlineMode, attemptId: retry.current.id });
+      retry.current = null;
       if (res.correct) {
         setFeedback('correct');
-        triggerPulse();
       } else {
         setFeedback('incorrect');
-        triggerShake();
         const newHearts = Math.max(0, heartsLeft - 1);
         setHeartsLeft(newHearts);
         await setHearts(newHearts);
       }
     } catch (e: any) {
-      const detail = e?.response?.data?.detail;
-      setError(typeof detail === 'string' ? detail : e?.message || t('errors.submitAnswerFailed'));
+      setError(t('errors.submitAnswerFailed'));
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   };
 
-  useEffect(() => {
-    if (heartsLeft <= 0 && step === 'quiz') setStep('out');
-  }, [heartsLeft, step]);
-
   const quizMeta = useMemo(() => (unit ? getQuizMetaById(unit.id) : null), [unit]);
-  const lessonQuizIds = useMemo(
-    () => (unit ? getQuizIdsByLessonId(unit.lessonId) : []),
-    [unit],
-  );
+  const lessonQuizIds = useMemo(() => (unit ? getQuizIdsByLessonId(unit.lessonId) : []), [unit]);
 
   const nextQuizInLesson = useMemo(() => {
     if (!unit || !lessonQuizIds.length) return null;
@@ -190,15 +152,18 @@ export default function UnitScreen({ route, navigation }: any) {
     return order[idx + 1] ?? null;
   }, [unit]);
 
-  const nextQuizId =
-    returnTo === 'Lesson' ? nextQuizInLesson : returnTo === 'Back' ? null : nextQuizInPath;
+  const nextQuizId = returnTo === 'Lesson' ? nextQuizInLesson : returnTo === 'Back' ? null : nextQuizInPath;
 
   const advance = async () => {
-    if (busy) return;
+    if (busy || sending.current) return;
+    sending.current = true;
     setBusy(true);
     try {
       const nextGems = (await getGems()) + 10;
       await setGems(nextGems);
+    } catch {
+      setError(w('failed'));
+      return;
     } finally {
       setBusy(false);
     }
@@ -214,262 +179,162 @@ export default function UnitScreen({ route, navigation }: any) {
     navigation.navigate('Main', { screen: 'Lessons' });
   };
 
-  if (loading) {
-    return (
-      <View style={s.centerPage}>
-        <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={s.muted}>{t('unit.loading')}</Text>
-      </View>
-    );
-  }
-
-  if (!unit) {
-    return (
-      <View style={s.centerPage}>
-        <Text style={s.title}>{t('unit.errorTitle')}</Text>
-        <Text style={s.muted}>
-          {error || t('unit.cannotReachApi', { api: API_BASE, hint })}
-        </Text>
-        <PrimaryButton
-          title={t('unit.goBack')}
-          onPress={() => navigation.goBack()}
-          style={{ marginTop: 14, width: 220 }}
-        />
-      </View>
-    );
-  }
-
   const summary = lesson?.learn.summary ?? [];
-
-  const shake = shakeAnimation.interpolate({
-    inputRange: [0, 1, 2, 3, 4],
-    outputRange: [0, -10, 10, -10, 0],
-  });
-
-  const metaLabel = quizMeta
-    ? t('home.bannerMeta', { section: quizMeta.lessonIndex, unit: quizMeta.quizIndex })
-    : '';
-
+  const locked = feedback !== null || busy;
+  const correct = feedback === 'correct';
+  const feedbackFocus = useWebFocus<View>(feedback !== null);
   return (
-    <SafeAreaView style={s.page} edges={['top']}>
-      <ScrollView contentContainerStyle={s.content}>
-        <View style={s.topRow}>
-          <Pressable onPress={() => navigation.goBack()} style={s.backBtn}>
-            <Icon name="chevron-left" size={26} color={colors.text} />
-          </Pressable>
-          <View style={s.hearts}>
-            <Icon name="heart" size={18} color={colors.danger} />
-            <Text style={s.heartsText}>{heartsLeft}</Text>
+    <SafeAreaView style={{ flex: 1, backgroundColor: c.canvas }}>
+      <ScrollView contentContainerStyle={[s.content, { paddingTop: 12 }]}>
+        <View style={s.spread}>
+          <Button title={w('back')} icon="chevron-left" kind="plain" onPress={() => navigation.goBack()} />
+          <View style={s.row} accessible accessibilityLabel={t('hearts.title') + ' ' + heartsLeft}>
+            <Icon name="heart" color={c.error} size={22} />
+            <P strong>{heartsLeft}</P>
           </View>
         </View>
-
-        {metaLabel ? <Text style={s.meta}>{metaLabel}</Text> : null}
-        <Text style={s.title}>{lesson?.title ?? unit.title}</Text>
-        {offlineMode ? <Text style={s.offline}>{t('unit.offline')}</Text> : null}
-
-        {step === 'quiz' ? (
-          <View style={s.card}>
-            <Text style={s.lead}>{unit.quiz.question}</Text>
-            <View style={s.options}>
-              {unit.quiz.choices.map((c, i) => {
-                const selected = choice === i;
-                const correct = selected && feedback === 'correct';
-                const incorrect = selected && feedback === 'incorrect';
-                const animatedStyle = {
-                  transform: [
-                    { translateX: incorrect ? shake : 0 },
-                    { scale: correct ? pulseAnimation : 1 },
-                  ],
-                };
-                return (
-                  <Animated.View key={i} style={animatedStyle}>
-                    <Pressable
-                      onPress={() => (busy ? null : setChoice(i))}
-                      style={[
-                        s.opt,
-                        selected && s.selected,
-                        correct && s.correct,
-                        incorrect && s.incorrect,
-                      ]}
-                    >
-                      <Text style={s.optText}>{c}</Text>
-                      {selected ? (
-                        <Icon
-                          name={correct ? 'check' : 'close'}
-                          size={20}
-                          color={correct ? colors.success : colors.danger}
-                        />
-                      ) : null}
-                    </Pressable>
-                  </Animated.View>
-                );
-              })}
+        {loading ? (
+          <ActivityIndicator color={c.accent} />
+        ) : !unit ? (
+          <>
+            <P style={s.h1}>{t('unit.errorTitle')}</P>
+            <P muted>{error}</P>
+            <Button title={w('retry')} onPress={() => reload((n) => n + 1)} />
+          </>
+        ) : (
+          <>
+            <View style={s.group}>
+              {quizMeta ? (
+                <P style={{ ...s.tag, color: c.accent }}>
+                  {t('home.bannerMeta', { section: quizMeta.lessonIndex, unit: quizMeta.quizIndex })}
+                </P>
+              ) : null}
+              <P style={s.h2}>{lesson?.title ?? unit.title}</P>
+              {offlineMode ? (
+                <P muted style={s.caption}>
+                  {t('unit.offline')}
+                </P>
+              ) : null}
             </View>
-            {error ? <Text style={s.error}>{error}</Text> : null}
-
-            {feedback ? (
-              <View style={[s.feedback, feedback === 'correct' ? s.feedbackOk : s.feedbackBad]}>
-                <Icon
-                  name={feedback === 'correct' ? 'check-circle-outline' : 'close-circle-outline'}
-                  size={20}
-                  color={feedback === 'correct' ? colors.success : colors.danger}
-                />
-                <Text style={s.feedbackText}>
-                  {feedback === 'correct' ? t('unit.correct') : t('unit.incorrect')}
-                </Text>
-              </View>
-            ) : null}
-
-            {feedback === 'correct' ? (
-              <PrimaryButton
-                title={t('unit.continue')}
-                onPress={advance}
-                loading={busy}
-                style={{ marginTop: 14 }}
-              />
-            ) : (
-              <PrimaryButton
-                title={
-                  choice === null
-                    ? t('unit.selectAnswer')
-                    : feedback === 'incorrect'
-                      ? t('unit.tryAgain')
-                      : t('unit.check')
-                }
-                onPress={() => {
-                  if (feedback === 'incorrect') resetQuiz();
-                  else check();
-                }}
-                disabled={choice === null || busy}
-                loading={busy}
-                style={{ marginTop: 14 }}
-              />
-            )}
-          </View>
-        ) : null}
-
-        {step === 'out' ? (
-          <View style={s.card}>
-            <Text style={s.lead}>{t('unit.outOfHearts')}</Text>
-            <Text style={s.muted}>{t('unit.outOfHeartsHint')}</Text>
-            <PrimaryButton
-              title={t('unit.goBack')}
-              onPress={() => navigation.goBack()}
-              style={{ marginTop: 14 }}
-            />
-          </View>
-        ) : null}
-
-        {step === 'done' ? (
-          <View style={s.card}>
-            <Text style={s.lead}>{t('unit.complete')}</Text>
-            {summary.length ? (
-              <View style={[s.block, { marginTop: 10 }]}>
-                <Text style={s.sectionTitle}>{t('unit.summary')}</Text>
-                {summary.map((line, idx) => (
-                  <View key={idx} style={s.bulletRow}>
-                    <View style={s.bulletDot} />
-                    <Text style={s.bulletText}>{line}</Text>
+            {step === 'quiz' ? (
+              <>
+                <P focusOnShow={!feedback} strong>
+                  {unit.quiz.question}
+                </P>
+                <View
+                  accessibilityRole="radiogroup"
+                  accessibilityLabel={unit.quiz.question}
+                  style={{ gap: 12 }}
+                >
+                  {unit.quiz.choices.map((value, i) => {
+                    const selected = choice === i;
+                    const tint = selected ? (correct ? c.ok : feedback ? c.error : c.accent) : c.sub;
+                    return (
+                      <Pressable
+                        key={i}
+                        {...groupKeys('radio', i, i === (choice ?? 0), setChoice, locked)}
+                        accessibilityRole="radio"
+                        accessibilityLabel={value}
+                        aria-checked={selected}
+                        accessibilityState={{ checked: selected, disabled: locked }}
+                        disabled={locked}
+                        onPress={() => setChoice(i)}
+                        style={({ pressed }) => [
+                          s.box,
+                          s.row,
+                          {
+                            minHeight: 56,
+                            borderColor: selected ? tint : c.line,
+                            backgroundColor: pressed || selected ? c.soft : c.panel,
+                          },
+                        ]}
+                      >
+                        <Icon
+                          name={
+                            selected
+                              ? correct
+                                ? icons.done
+                                : feedback
+                                  ? 'close-circle-outline'
+                                  : 'radiobox-marked'
+                              : 'radiobox-blank'
+                          }
+                          color={tint}
+                          size={22}
+                        />
+                        <P style={{ flex: 1 }}>{value}</P>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+                {error ? (
+                  <Text accessibilityRole="alert" style={{ color: c.error }}>
+                    {error}
+                  </Text>
+                ) : null}
+                {feedback ? (
+                  <View
+                    {...feedbackFocus}
+                    accessibilityLiveRegion="polite"
+                    style={[
+                      s.box,
+                      s.row,
+                      { backgroundColor: c.panel, borderColor: correct ? c.ok : c.error },
+                    ]}
+                  >
+                    <Icon
+                      name={correct ? icons.done : 'close-circle-outline'}
+                      size={22}
+                      color={correct ? c.ok : c.error}
+                    />
+                    <P strong style={{ flex: 1 }}>
+                      {t(correct ? 'unit.correct' : 'unit.incorrect')}
+                    </P>
                   </View>
-                ))}
-              </View>
+                ) : null}
+                <Button
+                  title={t(
+                    correct
+                      ? 'unit.continue'
+                      : feedback
+                        ? 'unit.tryAgain'
+                        : choice === null
+                          ? 'unit.selectAnswer'
+                          : 'unit.check',
+                  )}
+                  disabled={choice === null}
+                  busy={busy}
+                  onPress={correct ? advance : feedback ? resetQuiz : check}
+                />
+              </>
             ) : (
-              <Text style={s.muted}>{t('unit.keepGoing')}</Text>
+              <Panel>
+                <Heading title={t('unit.complete')} icon={icons.done} />
+                {summary.length ? (
+                  <>
+                    <P strong>{t('unit.summary')}</P>
+                    {summary.map((line, i) => (
+                      <P key={i}>{line}</P>
+                    ))}
+                  </>
+                ) : (
+                  <P muted>{t('unit.keepGoing')}</P>
+                )}
+                <Button
+                  title={t(
+                    returnTo === 'Lesson'
+                      ? 'lesson.backToLessons'
+                      : returnTo === 'Back'
+                        ? 'unit.goBack'
+                        : 'unit.backToPath',
+                  )}
+                  onPress={returnTo === 'Lesson' ? goToLessons : () => navigation.goBack()}
+                />
+              </Panel>
             )}
-            <PrimaryButton
-              title={
-                returnTo === 'Lesson'
-                  ? t('lesson.backToLessons')
-                  : returnTo === 'Back'
-                    ? t('unit.goBack')
-                    : t('unit.backToPath')
-              }
-              onPress={() => {
-                if (returnTo === 'Lesson') goToLessons();
-                else navigation.goBack();
-              }}
-              style={{ marginTop: 14 }}
-            />
-          </View>
-        ) : null}
+          </>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
 }
-
-const s = StyleSheet.create({
-  page: { flex: 1, backgroundColor: colors.bg1 },
-  content: { padding: 16, paddingBottom: 24 },
-  centerPage: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20, backgroundColor: colors.bg1 },
-  muted: { color: colors.muted, marginTop: 10, textAlign: 'center', fontWeight: '700' },
-  meta: { color: colors.primary, fontWeight: '900', fontSize: 12, letterSpacing: 0.8, textAlign: 'center' },
-  title: { color: colors.text, fontSize: 22, fontWeight: '900', marginTop: 8, textAlign: 'center' },
-  offline: { color: colors.muted, marginTop: 6, textAlign: 'center', fontWeight: '800', fontSize: 12 },
-
-  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  hearts: {
-    height: 40,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  heartsText: { color: colors.text, fontWeight: '900' },
-
-  card: {
-    marginTop: 14,
-    backgroundColor: colors.card,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 16,
-    padding: 14,
-  },
-  lead: { color: colors.text, fontSize: 16, fontWeight: '800' },
-  block: { marginTop: 12 },
-  sectionTitle: { color: colors.muted, fontWeight: '900', letterSpacing: 0.8, fontSize: 12, marginBottom: 10 },
-  bulletRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 10 },
-  bulletDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.primary, marginTop: 6 },
-  bulletText: { color: colors.text, fontWeight: '700', flex: 1, lineHeight: 20 },
-  options: { marginTop: 12, gap: 10 },
-  opt: {
-    padding: 12,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.card2,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  selected: { borderColor: colors.primaryBorder },
-  correct: { borderColor: colors.success, backgroundColor: '#0e2b22' },
-  incorrect: { borderColor: colors.danger, backgroundColor: '#2b1418' },
-  optText: { color: colors.text, fontWeight: '700', fontSize: 16, flex: 1 },
-  error: { color: colors.danger, marginTop: 10, fontWeight: '800' },
-  feedback: {
-    marginTop: 12,
-    borderRadius: 14,
-    borderWidth: 1,
-    padding: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  feedbackOk: { borderColor: colors.success, backgroundColor: '#0e2b22' },
-  feedbackBad: { borderColor: colors.danger, backgroundColor: '#2b1418' },
-  feedbackText: { color: colors.text, fontWeight: '800', flex: 1 },
-});

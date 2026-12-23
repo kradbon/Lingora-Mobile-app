@@ -18,7 +18,7 @@ export const loadStoredLanguage = async (): Promise<Language> => {
 };
 
 export const storeLanguage = async (lang: Language): Promise<Language> => {
-  currentLanguage = lang;
   await AsyncStorage.setItem(STORAGE_KEY, lang);
+  currentLanguage = lang;
   return currentLanguage;
 };

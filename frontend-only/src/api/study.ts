@@ -56,7 +56,7 @@ export type UnitAnswerResponse = {
   progress: UnitProgress;
 };
 
-type SubmitOptions = { offline?: boolean };
+type SubmitOptions = { offline?: boolean; attemptId: string };
 
 const getLang = () => getCurrentLanguage();
 
@@ -194,9 +194,9 @@ export const getProgress = async () => {
   return client.get<UnitProgress[]>('/api/progress').then((r) => r.data);
 };
 
-export const submitAnswer = async (unitId: string, answer: number, options?: SubmitOptions) => {
-  if (OFFLINE_MODE || options?.offline) return submitAnswerOffline(unitId, answer);
+export const submitAnswer = async (unitId: string, answer: number, options: SubmitOptions) => {
+  if (OFFLINE_MODE || options.offline) return submitAnswerOffline(unitId, answer);
   return client
-    .post<UnitAnswerResponse>(`/api/units/${encodeURIComponent(unitId)}/answer`, { answer })
+    .post<UnitAnswerResponse>(`/api/mobile/v1/units/${encodeURIComponent(unitId)}/answer`, { answer, attempt_id: options.attemptId })
     .then((r) => r.data);
 };

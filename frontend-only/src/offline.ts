@@ -1,11 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { OFFLINE_DEFAULT_USER } from './config';
+import { credentials } from './credentials';
 
 export type OfflineUser = {
   id: number;
   name: string;
   email: string;
-  password: string;
   createdAt: string;
 };
 
@@ -24,38 +23,13 @@ const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
 const parseJson = <T>(raw: string | null, fallback: T): T => {
   if (!raw) return fallback;
-  try {
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
+  return JSON.parse(raw) as T;
 };
 
 export const getOfflineUsers = async (): Promise<OfflineUser[]> => {
   const raw = await AsyncStorage.getItem(USERS_KEY);
   const users = parseJson<OfflineUser[]>(raw, []);
   return Array.isArray(users) ? users : [];
-};
-
-export const saveOfflineUsers = async (users: OfflineUser[]) => {
-  await AsyncStorage.setItem(USERS_KEY, JSON.stringify(users));
-};
-
-export const ensureOfflineSeedUser = async (): Promise<OfflineUser[]> => {
-  const users = await getOfflineUsers();
-  if (users.length) return users;
-
-  const seed: OfflineUser = {
-    id: 1,
-    name: OFFLINE_DEFAULT_USER.name || 'User1',
-    email: normalizeEmail(OFFLINE_DEFAULT_USER.email || 'user1@example.com'),
-    password: OFFLINE_DEFAULT_USER.password || 'user1',
-    createdAt: new Date().toISOString(),
-  };
-
-  const seeded = [seed];
-  await saveOfflineUsers(seeded);
-  return seeded;
 };
 
 export const setOfflineSessionEmail = async (email: string | null) => {
@@ -76,35 +50,12 @@ export const clearOfflineSession = async () => {
 };
 
 export const loginOffline = async (email: string, password: string): Promise<OfflineUser> => {
-  const users = await ensureOfflineSeedUser();
+  const users = await getOfflineUsers();
   const normalized = normalizeEmail(email);
   const user = users.find((u) => normalizeEmail(u.email) === normalized);
-  if (!user || user.password !== password) {
+  if (!user || (await credentials.legacyPassword(user.id)) !== password) {
     throw new Error('Invalid credentials');
   }
-  return user;
-};
-
-export const registerOffline = async (
-  name: string,
-  email: string,
-  password: string,
-): Promise<OfflineUser> => {
-  const users = await ensureOfflineSeedUser();
-  const normalized = normalizeEmail(email);
-  if (users.some((u) => normalizeEmail(u.email) === normalized)) {
-    throw new Error('Email already registered');
-  }
-  const nextId = users.reduce((max, u) => Math.max(max, u.id), 0) + 1;
-  const user: OfflineUser = {
-    id: nextId,
-    name: name.trim(),
-    email: normalized,
-    password,
-    createdAt: new Date().toISOString(),
-  };
-  const updated = [...users, user];
-  await saveOfflineUsers(updated);
   return user;
 };
 
@@ -113,7 +64,7 @@ export const getOfflineUserFromSession = async (): Promise<OfflineUser> => {
   if (!email) {
     throw new Error('Not authenticated');
   }
-  const users = await ensureOfflineSeedUser();
+  const users = await getOfflineUsers();
   const user = users.find((u) => normalizeEmail(u.email) === normalizeEmail(email));
   if (!user) {
     throw new Error('User not found');
@@ -126,7 +77,8 @@ type ProgressMap = Record<string, OfflineProgress[]>;
 const readProgressMap = async (): Promise<ProgressMap> => {
   const raw = await AsyncStorage.getItem(PROGRESS_KEY);
   const map = parseJson<ProgressMap>(raw, {});
-  return map && typeof map === 'object' ? map : {};
+  if (!map || Array.isArray(map) || typeof map !== 'object') throw new Error('Invalid progress');
+  return map;
 };
 
 const writeProgressMap = async (map: ProgressMap) => {

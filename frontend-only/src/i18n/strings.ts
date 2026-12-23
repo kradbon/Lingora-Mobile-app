@@ -69,7 +69,7 @@ export const strings: Record<Language, Record<string, string>> = {
     'lessons.unitMeta': 'UNIT {{unit}}, LESSON {{lesson}}',
 
     'practice.title': 'Practice',
-    'practice.subtitle': 'Review mistakes and reinforce what you learned (no voice features).',
+    'practice.subtitle': 'Retry a missed question or revisit a completed quiz.',
     'practice.errorTitle': 'Cannot load practice',
     'practice.mistakesTitle': 'Mistakes',
     'practice.mistakesSub': 'Units attempted but not completed:',
@@ -237,7 +237,7 @@ export const strings: Record<Language, Record<string, string>> = {
     'lessons.unitMeta': 'ЮНИТ {{unit}}, УРОК {{lesson}}',
 
     'practice.title': 'Практика',
-    'practice.subtitle': 'Повторяйте ошибки и закрепляйте изученное (без голосовых функций).',
+    'practice.subtitle': 'Разберите ошибку или повторите пройденный тест.',
     'practice.errorTitle': 'Не удалось загрузить практику',
     'practice.mistakesTitle': 'Ошибки',
     'practice.mistakesSub': 'Юниты с попытками, но без завершения:',
@@ -405,7 +405,7 @@ export const strings: Record<Language, Record<string, string>> = {
     'lessons.unitMeta': 'ЮНИТ {{unit}}, ДАРС {{lesson}}',
 
     'practice.title': 'Машқ',
-    'practice.subtitle': 'Хатоҳоро такрор кунед ва омӯзишро мустаҳкам кунед (бе овоз).',
+    'practice.subtitle': 'Хатоҳоро ислоҳ кунед ё санҷиши гузаштаро такрор кунед.',
     'practice.errorTitle': 'Машқ бор нашуд',
     'practice.mistakesTitle': 'Хатоҳо',
     'practice.mistakesSub': 'Юнитҳои кӯшишшуда, аммо ба анҷом нарасида:',

@@ -1,0 +1,90 @@
+const assert=require('node:assert/strict');
+const path=require('node:path');
+
+module.exports=async function verifyPlan(browser,url,target){
+ const context=await browser.newContext({viewport:{width:360,height:800},reducedMotion:'reduce'});
+ context.setDefaultTimeout(6000);
+ const errors=[];
+ context.on('page',page=>page.on('pageerror',e=>errors.push(e.message)));
+ const page=await context.newPage();
+ const key='lingora.php.v1.guest.plan.v1';
+ const button=(name,p=page)=>p.getByRole('button',{name,exact:true});
+ const click=(name,p)=>button(name,p).click();
+ const text=(value,p=page)=>p.getByText(value,{exact:true}).filter({visible:true}).first();
+ const read=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
+ const shot=async name=>{
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:path.join(target,'plan-'+name+'.png')});
+ };
+ try{
+  await page.goto(url);
+  await click('Skip');
+  await button('Skip').waitFor({state:'hidden'});
+  await page.reload();
+  await text('Course outline').waitFor();
+  assert.equal(await read(),'skipped');
+  assert.equal(await button('Set up a plan').count(),0);
+  await page.getByRole('tab',{name:'Profile'}).click();
+  await click('Set up a plan');
+  const dialog=page.getByRole('dialog');
+  await click('Русский',dialog);
+  await button('Сохранить план').waitFor();
+  await shot('ru');
+  await click('Тоҷикӣ',dialog);
+  await button('Сабти нақша').waitFor();
+  await shot('tg');
+  await click('English',dialog);
+  await click('I know another language');
+  await click('Write scripts');
+  await click('10 min');
+  await click('Quick check (optional)');
+  await click('echo');
+  assert(await button('Save plan').isDisabled());
+  await click('+');
+  await text('A dot joins strings. Compare it with + in lesson two.').waitFor();
+  await button('Save plan').scrollIntoViewIfNeeded();
+  await shot('check');
+  await page.evaluate(key=>{
+   const original=Storage.prototype.setItem;
+   Storage.prototype.setItem=function(k,v){
+    if(k===key){Storage.prototype.setItem=original;throw new DOMException('Test limit','QuotaExceededError')}
+    return original.call(this,k,v);
+   };
+  },key);
+  await click('Save plan');
+  await page.getByRole('alert').waitFor();
+  assert.equal(await read(),'skipped');
+  await click('Save plan');
+  await button('Edit plan').waitFor();
+  await page.reload();
+  await button('Edit plan').waitFor();
+  assert.deepEqual(await read(),{experience:'someCode',goal:'buildCode',minutes:10,focus:'strings'});
+  assert.equal(await page.evaluate(()=>localStorage.getItem('lingora.php.v1.guest')),null);
+  await text('0 / 5').waitFor();
+  await shot('learn');
+  const other=await context.newPage();
+  await other.goto(url);
+  await click('Edit plan',other);
+  await click('Edit plan');
+  await click('Quick check (optional)');
+  await click('Skip');
+  await click('5 min');
+  await click('Save plan');
+  await text('0 / 2').waitFor();
+  await click('Save plan',other);
+  await other.getByRole('alert').filter({hasText:/Plan changed/}).waitFor();
+  await click('Cancel',other);
+  await text('0 / 2',other).waitFor();
+  assert.equal((await read()).focus,null);
+  await click('Start lesson');
+  for(let i=0;i<3;i++)await click('Next');
+  await click('Try it yourself');
+  await page.getByRole('radio',{name:'Tea',exact:true}).click();
+  await click('Check answer');
+  await text('Correct').waitFor();
+  await click('Back');
+  await text('1 / 2').waitFor();
+  assert.deepEqual(errors,[]);
+  console.log('Plan skip, localization, optional check, retry, conflict and daily progress passed');
+ }finally{await context.close()}
+};

@@ -1,43 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Image, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors } from '../theme';
+import { Button, Panel, Heading, P, s, useColors } from '../academy/ui';
+import { useWords } from '../academy/labels';
+import { icons } from '../theme';
 import Icon from './Icon';
-import type { IconName } from './Icon';
 import { getHeartRefillInfo, type HeartRefillInfo } from '../player';
 import { useI18n } from '../i18n';
 
-const brandIcon = require('../../assets/images/lingora-icon.png');
-
-type Props = {
-  streak: number;
-  gems: number;
-  hearts: number;
-};
-
-const StatPill = ({
-  icon,
-  value,
-  tint,
-  onPress,
-}: {
-  icon: IconName;
-  value: number;
-  tint: string;
-  onPress?: () => void;
-}) =>
-  onPress ? (
-    <Pressable style={s.pill} onPress={onPress}>
-      <Icon name={icon} size={16} color={tint} />
-      <Text style={s.pillText}>{value}</Text>
-    </Pressable>
-  ) : (
-    <View style={s.pill}>
-      <Icon name={icon} size={16} color={tint} />
-      <Text style={s.pillText}>{value}</Text>
-    </View>
-  );
-
+type Props = { gems: number; hearts: number; back: () => void; lesson?: boolean };
 const formatDuration = (ms: number) => {
   const totalSeconds = Math.max(0, Math.floor(ms / 1000));
   const hours = Math.floor(totalSeconds / 3600);
@@ -50,7 +21,10 @@ const formatDuration = (ms: number) => {
   return `${minutes}:${pad(seconds)}`;
 };
 
-export default function TopBar({ streak, gems, hearts }: Props) {
+export default function TopBar({ gems, hearts, back, lesson }: Props) {
+  const c = useColors(),
+    w = useWords();
+  const [error, fail] = useState(false);
   const { t } = useI18n();
   const [showHeartsModal, setShowHeartsModal] = useState(false);
   const [refillInfo, setRefillInfo] = useState<HeartRefillInfo | null>(null);
@@ -58,9 +32,15 @@ export default function TopBar({ streak, gems, hearts }: Props) {
   const [tick, setTick] = useState(0);
 
   const refreshHeartsInfo = useCallback(async () => {
-    const info = await getHeartRefillInfo();
-    setRefillInfo(info);
-    setInfoAt(Date.now());
+    fail(false);
+    try {
+      const info = await getHeartRefillInfo();
+      setRefillInfo(info);
+      setInfoAt(Date.now());
+    } catch {
+      setRefillInfo(null);
+      fail(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -88,128 +68,78 @@ export default function TopBar({ streak, gems, hearts }: Props) {
       ? null
       : Math.max(0, refillInfo.fullRefillMs - elapsed);
 
+  const close = () => setShowHeartsModal(false);
   return (
     <>
-      <SafeAreaView edges={['top']} style={s.safe}>
-        <View style={s.row}>
-          <View style={s.left}>
-            <View style={s.brand}>
-              <Image source={brandIcon} style={s.brandImage} resizeMode="contain" />
-            </View>
-            <Text style={s.brandText}>WebMaster</Text>
+      <View style={[s.spread, { flexWrap: 'wrap', gap: 8 }]}>
+        <Button kind="plain" title={lesson ? w('back') : 'PHP'} icon="arrow-left" onPress={back} />
+        <View style={[s.row, { gap: 10, flexWrap: 'wrap' }]}>
+          <View accessible accessibilityLabel={w('gems') + ' ' + gems} style={[s.row, { gap: 6 }]}>
+            <Icon name={icons.gems} color={c.accent} size={22} />
+            <P strong>{gems}</P>
           </View>
-          <View style={s.right}>
-            <StatPill icon="fire" value={streak} tint={colors.warning} />
-            <StatPill icon="diamond" value={gems} tint={colors.primary} />
-            <StatPill
-              icon="heart"
-              value={hearts}
-              tint={colors.danger}
-              onPress={() => setShowHeartsModal(true)}
-            />
-          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('hearts.title') + ' ' + hearts}
+            onPress={() => setShowHeartsModal(true)}
+            style={({ pressed }) => [
+              s.row,
+              {
+                gap: 8,
+                minHeight: 48,
+                paddingHorizontal: 14,
+                borderRadius: 18,
+                borderWidth: 1,
+                borderColor: c.line,
+                backgroundColor: pressed ? c.soft : c.panel,
+              },
+            ]}
+          >
+            <Icon name="heart" color={c.error} size={20} />
+            <P strong>{hearts}</P>
+          </Pressable>
         </View>
-      </SafeAreaView>
-
-      <Modal transparent visible={showHeartsModal} animationType="fade" onRequestClose={() => setShowHeartsModal(false)}>
-        <View style={s.modalWrap}>
-          <Pressable style={s.modalBackdrop} onPress={() => setShowHeartsModal(false)} />
-          <View style={s.modalCard}>
-            <Text style={s.modalTitle}>{t('hearts.title')}</Text>
-            {!refillInfo ? (
-              <Text style={s.modalText}>{t('common.loading')}</Text>
-            ) : refillInfo.hearts >= refillInfo.maxHearts ? (
-              <Text style={s.modalText}>{t('hearts.full')}</Text>
-            ) : (
-              <>
-                <Text style={s.modalText}>
-                  {t('hearts.next', { time: formatDuration(nextMs ?? 0) })}
-                </Text>
-                <Text style={s.modalSub}>
-                  {t('hearts.fullIn', { time: formatDuration(fullMs ?? 0) })}
-                </Text>
-              </>
-            )}
-            <Pressable style={s.modalClose} onPress={() => setShowHeartsModal(false)}>
-              <Text style={s.modalCloseText}>{t('profile.menuClose')}</Text>
-            </Pressable>
-          </View>
-        </View>
+      </View>
+      <Modal transparent visible={showHeartsModal} onRequestClose={close}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: 'rgba(8,9,24,0.62)' }}>
+          <Pressable
+            accessible={false}
+            onPress={close}
+            style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }}
+          />
+          <ScrollView
+            style={{
+              maxHeight: '90%',
+              width: '100%',
+              alignSelf: 'center',
+              maxWidth: 430,
+              marginVertical: 'auto',
+              flexGrow: 0,
+            }}
+            contentContainerStyle={{ padding: 20 }}
+          >
+            <Panel>
+              <Heading title={t('hearts.title')} icon={icons.hearts} />
+              {error ? (
+                <>
+                  <P>{w('readError')}</P>
+                  <Button title={w('retry')} onPress={refreshHeartsInfo} />
+                </>
+              ) : !refillInfo ? (
+                <P>{t('common.loading')}</P>
+              ) : refillInfo.hearts >= refillInfo.maxHearts ? (
+                <P>{t('hearts.full')}</P>
+              ) : (
+                <>
+                  <P>{t('hearts.next', { time: formatDuration(nextMs ?? 0) })}</P>
+                  <P muted>{t('hearts.fullIn', { time: formatDuration(fullMs ?? 0) })}</P>
+                </>
+              )}
+              <Button title={t('profile.menuClose')} kind="soft" onPress={close} />
+            </Panel>
+          </ScrollView>
+        </SafeAreaView>
       </Modal>
     </>
   );
 }
-
-const s = StyleSheet.create({
-  safe: { backgroundColor: colors.bg1 },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingTop: 8,
-    paddingBottom: 10,
-    backgroundColor: colors.bg1,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-  },
-  left: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  right: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  brand: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.card2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  brandImage: { width: 26, height: 26 },
-  brandText: { color: colors.text, fontWeight: '900', fontSize: 14, letterSpacing: 0.4 },
-  pill: {
-    height: 28,
-    paddingHorizontal: 10,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.card2,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  pillText: { color: colors.text, fontWeight: '800', fontSize: 12 },
-  modalWrap: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 20,
-  },
-  modalBackdrop: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
-  },
-  modalCard: {
-    width: '100%',
-    maxWidth: 320,
-    backgroundColor: colors.card,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: 16,
-  },
-  modalTitle: { color: colors.text, fontWeight: '900', fontSize: 16, marginBottom: 8 },
-  modalText: { color: colors.text, fontWeight: '700' },
-  modalSub: { color: colors.muted, fontWeight: '700', marginTop: 6 },
-  modalClose: {
-    marginTop: 14,
-    alignSelf: 'flex-end',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.card2,
-  },
-  modalCloseText: { color: colors.text, fontWeight: '800', fontSize: 12 },
-});

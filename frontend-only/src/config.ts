@@ -2,9 +2,6 @@ import { NativeModules, Platform } from 'react-native';
 
 const envBase = (process.env.EXPO_PUBLIC_API_BASE as string | undefined)?.trim();
 const envOffline = (process.env.EXPO_PUBLIC_OFFLINE_MODE as string | undefined)?.trim();
-const envOfflineName = (process.env.EXPO_PUBLIC_OFFLINE_USER_NAME as string | undefined)?.trim();
-const envOfflineEmail = (process.env.EXPO_PUBLIC_OFFLINE_USER_EMAIL as string | undefined)?.trim();
-const envOfflinePassword = (process.env.EXPO_PUBLIC_OFFLINE_USER_PASSWORD as string | undefined)?.trim();
 
 const isTruthy = (value: string | undefined) => {
   if (!value) return false;
@@ -59,8 +56,3 @@ const autoBase = detectedHost ? `http://${detectedHost}:8000` : fallbackBase;
 
 export const API_BASE = envBase || autoBase;
 export const OFFLINE_MODE = isTruthy(envOffline);
-export const OFFLINE_DEFAULT_USER = {
-  name: envOfflineName || 'User1',
-  email: envOfflineEmail || 'user1@example.com',
-  password: envOfflinePassword || 'user1',
-};

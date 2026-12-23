@@ -1,3 +1,5 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
@@ -8,19 +10,24 @@ from .models import User
 from .routers import admin, auth, health, study
 from .security import get_password_hash
 
-app = FastAPI(title="Lingora API", version="0.1.0")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    initialize_database()
+    yield
+
+
+app = FastAPI(title="Lingora API", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins_list,
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-@app.on_event("startup")
-def on_startup():
+def initialize_database():
     Base.metadata.create_all(bind=engine)
 
     if settings.seed_demo_user:
@@ -35,11 +42,6 @@ def on_startup():
                     is_active=True,
                 )
                 db.add(user)
-                db.commit()
-            else:
-                existing.name = settings.demo_name
-                existing.hashed_password = get_password_hash(settings.demo_password)
-                existing.is_active = True
                 db.commit()
         finally:
             db.close()
